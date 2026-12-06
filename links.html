@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método F.O.R.J.A. · Tiago da Motta</title>
+<meta name="description" content="Imersão, diagnóstico e mentorias do Método F.O.R.J.A., com Tiago da Motta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: o mesmo do site, direto e sério, sem enfeite.
+IDEA: página de links da bio, uma capa e cartões numerados, um por caminho.
+PICTURE: três fotos do Tiago na capa, uma foto por cartão, em preto e branco.
+COLOUR and TYPE: preto #090A0D, branco, cinzas do site; dourado só num fio fino. Inter.
+LAYOUT: coluna única de até 620px, cartão com foto ao lado do texto, alternando o lado.
+*/
+:root{
+  --fundo:#090A0D;--cartao:#0F1116;--texto:#F8F8F9;--suave:#C9CBD0;--apagado:#8B8E97;
+  --fio:rgba(255,255,255,.12);--borda:rgba(255,255,255,.18);--ouro:#C9A14A;
+  --fonte:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--fundo);color:var(--texto)}
+body{font:16px/1.55 var(--fonte);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.pagina{max-width:620px;margin:0 auto;padding:0 16px 48px}
+
+/* capa */
+.capa{position:relative;text-align:center}
+.fotos{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:0;margin:0 -16px;height:clamp(300px,82vw,470px);overflow:hidden}
+.fotos img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.06) brightness(.92);
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.fotos img:nth-child(1),.fotos img:nth-child(3){height:88%;opacity:.85}
+.fotos img:nth-child(2){position:relative;z-index:1}
+.marca{margin:clamp(-120px,-18vw,-70px) auto 0;position:relative;z-index:2;width:min(92%,480px)}
+.marca img{width:100%;height:auto;filter:drop-shadow(0 10px 40px rgba(0,0,0,.85)) drop-shadow(0 0 24px rgba(201,161,74,.18))}
+.risca{height:1px;width:min(78%,420px);margin:14px auto 20px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);opacity:.8}
+.chamada{font-size:clamp(18px,4.6vw,22px);font-weight:600;line-height:1.3;margin:0 auto;max-width:30ch;text-wrap:balance}
+.assinatura{color:var(--apagado);font-size:14px;margin:10px 0 0}
+.redes{display:flex;justify-content:center;gap:12px;margin:22px 0 8px;flex-wrap:wrap}
+.redes a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--borda);border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--suave);transition:border-color .2s,color .2s}
+.redes a:hover,.redes a:focus-visible{border-color:var(--texto);color:var(--texto)}
+.redes svg{width:18px;height:18px;flex:none}
+
+/* cartões */
+.lista{display:grid;gap:22px;margin-top:40px}
+.cartao{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--cartao);border:1px solid var(--fio);border-radius:14px;overflow:hidden;text-decoration:none;transition:border-color .25s,transform .25s}
+.cartao::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);opacity:.7;z-index:2}
+.cartao:hover,.cartao:focus-visible{border-color:var(--borda);transform:translateY(-2px)}
+.cartao:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.cartao.inverte{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.cartao.inverte .texto{order:2}
+.texto{padding:22px 18px 20px 20px;display:flex;flex-direction:column}
+.numero{font-size:clamp(40px,11vw,58px);font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--texto)}
+.rotulo{font-size:12px;font-weight:600;color:var(--apagado);margin:10px 0 4px;line-height:1.35}
+.titulo{font-size:clamp(20px,5.4vw,26px);font-weight:800;line-height:1.08;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 10px;text-wrap:balance}
+.descricao{font-size:14.5px;line-height:1.5;color:var(--suave);margin:0 0 18px}
+.botao{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;background:#F4F4F5;color:#0A0B0E;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.botao svg{width:14px;height:14px}
+.foto{position:relative}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.06)}
+.cartao:not(.inverte) .foto img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28%);mask-image:linear-gradient(to right,transparent 0,#000 28%)}
+.cartao.inverte .foto img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 28%);mask-image:linear-gradient(to left,transparent 0,#000 28%)}
+
+/* rodapé */
+.rodape{margin-top:56px;text-align:center;color:var(--apagado);font-size:13px}
+.rodape img{width:150px;margin:0 auto 14px;opacity:.9}
+.rodape p{margin:4px 0}
+
+@media (max-width:380px){
+  .texto{padding:18px 14px 16px 16px}
+  .botao{padding:0 12px;font-size:12px}
+  .descricao{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.cartao,.redes a{transition:none}.cartao:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="pagina">
+
+  <header class="capa">
+    <div class="fotos" aria-hidden="true">
+      <img src="img/links/capa-1.jpg" alt="">
+      <img src="img/links/capa-2.jpg" alt="">
+      <img src="img/links/capa-3.jpg" alt="">
+    </div>
+    <h1 class="marca"><img src="img/logo.png" alt="Método F.O.R.J.A. Comunique, Posicione, Domine"></h1>
+    <div class="risca"></div>
+    <p class="chamada">Você sabe mais do que consegue transmitir. Escolha por onde começar.</p>
+    <p class="assinatura">Tiago da Motta · mentor de comunicação estratégica</p>
+    <nav class="redes" aria-label="Redes sociais">
+      <a href="https://www.instagram.com/ometodoforja/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        @ometodoforja</a>
+      <a href="https://www.instagram.com/tiagodamottaoficial/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        @tiagodamottaoficial</a>
+      <a href="https://wa.me/5548996704363?text=Ol%C3%A1%2C%20Tiago!%20Vim%20pela%20p%C3%A1gina%20do%20M%C3%A9todo%20F.O.R.J.A." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+        WhatsApp</a>
+      <a href="https://www.linkedin.com/newsletters/forjados-news-7064291124328185856" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.55h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4V9.75Z"/></svg>
+        Newsletter</a>
+      <a href="https://youtube.com/@metodoforja" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.1V8.9L15.5 12l-5.75 3.1Z"/></svg>
+        YouTube</a>
+    </nav>
+  </header>
+
+  <section class="lista" aria-label="Caminhos do método">
+
+    <a class="cartao" href="https://www.ometodoforja.com.br/imersao">
+      <div class="texto">
+        <div class="numero">01</div>
+        <p class="rotulo">Sábado, 9 de janeiro · 9h às 12h · online e ao vivo</p>
+        <h2 class="titulo">Imersão F.O.R.J.A.</h2>
+        <p class="descricao">Uma manhã ao vivo para descobrir em que ponto a sua fala perde força, e o que mudar já na segunda-feira.</p>
+        <span class="botao">Quero minha vaga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="foto"><img src="img/links/imersao.jpg" alt="Tiago da Motta apresentando para um grupo"></div>
+    </a>
+
+    <a class="cartao inverte" href="https://www.ometodoforja.com.br/diagnostico">
+      <div class="texto">
+        <div class="numero">02</div>
+        <p class="rotulo">Diagnóstico gratuito</p>
+        <h2 class="titulo">Quanto pesa o que você fala?</h2>
+        <p class="descricao">Responda com sinceridade e veja em qual das cinco etapas a sua comunicação trava hoje.</p>
+        <span class="botao">Fazer o diagnóstico <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="foto"><img src="img/links/diagnostico.jpg" alt="Tiago da Motta em uma sala de reunião"></div>
+    </a>
+
+    <a class="cartao" href="https://wa.me/5548996704363?text=Ol%C3%A1%2C%20Tiago!%20Quero%20saber%20mais%20sobre%20o%20Domine." target="_blank" rel="noopener">
+      <div class="texto">
+        <div class="numero">03</div>
+        <p class="rotulo">Mentoria individual · 6 meses · 3 vagas</p>
+        <h2 class="titulo">Domine</h2>
+        <p class="descricao">Toda semana, ao vivo e direto comigo. O que você construiria em um ano, a gente te ajuda a construir em até seis meses.</p>
+        <span class="botao">Quero conversar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="foto"><img src="img/links/domine.jpg" alt="Tiago da Motta lendo um documento perto da janela"></div>
+    </a>
+
+    <a class="cartao inverte" href="https://wa.me/5548996704363?text=Ol%C3%A1%2C%20Tiago!%20Quero%20saber%20mais%20sobre%20o%20Posicione." target="_blank" rel="noopener">
+      <div class="texto">
+        <div class="numero">04</div>
+        <p class="rotulo">Mentoria em grupo · 6 meses · 12 encontros</p>
+        <h2 class="titulo">Posicione</h2>
+        <p class="descricao">Para quem já fala bem e mesmo assim é esquecido. Seis meses para ser lembrado, escolhido e indicado.</p>
+        <span class="botao">Quero conversar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="foto"><img src="img/links/posicione.jpg" alt="Tiago da Motta em pé ao lado da mesa de reunião"></div>
+    </a>
+
+    <a class="cartao" href="https://wa.me/5548996704363?text=Ol%C3%A1%2C%20Tiago!%20Quero%20saber%20mais%20sobre%20o%20Comunique." target="_blank" rel="noopener">
+      <div class="texto">
+        <div class="numero">05</div>
+        <p class="rotulo">6 meses · um encontro ao vivo por mês</p>
+        <h2 class="titulo">Comunique</h2>
+        <p class="descricao">Para quem trava, se perde no meio da fala ou sai da conversa com a sensação de que ninguém entendeu.</p>
+        <span class="botao">Quero conversar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="foto"><img src="img/links/comunique.jpg" alt="Tiago da Motta de boné, sorrindo"></div>
+    </a>
+
+  </section>
+
+  <footer class="rodape">
+    <img src="img/emblema.png" alt="Emblema do Método F.O.R.J.A.">
+    <p>Da comunicação à liderança estratégica: uma trilha completa de evolução.</p>
+    <p>© 2026 Método F.O.R.J.A. · Tiago da Motta</p>
+  </footer>
+
+</main>
+</body>
+</html>
