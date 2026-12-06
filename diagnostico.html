@@ -3,508 +3,766 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diagnóstico FORJA</title>
-<meta name="description" content="A sua palavra tem peso? Faça o diagnóstico do Método F.O.R.J.A. e descubra onde a sua comunicação trava e por onde começar.">
+<title>Diagnóstico FORJA · Quanto a sua comunicação está te custando?</title>
+<meta name="description" content="Vinte perguntas, cerca de oito minutos. Descubra o seu Índice de Autoridade, a trava que mais pesa na sua comunicação hoje e um plano de 90 dias para destravar.">
+<meta property="og:title" content="Quanto a sua comunicação está te custando?">
+<meta property="og:description" content="Diagnóstico FORJA: o seu Índice de Autoridade, a sua principal trava e um plano de 90 dias.">
+<meta property="og:image" content="img/tiago.jpg">
 <link rel="icon" href="img/emblema.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* Mesmo visual da página de vendas da Imersão: fundo preto, Inter em branco, cartões com borda fina,
+   botão claro em caixa alta, dourado só na logo, nos índices e no A que se forma no fim. */
 :root{
---preto:#0A0A0A; --carvao:#151412; --linha:#2A2621;
---ouro:#C9A14A; --ouro-suave:#C9A14A22; --brasa:#A8431F; --brasa-viva:#D0612F;
---pergaminho:#EFE6D2; --texto:#EFE6D2; --texto-2:#B9AF9C; --texto-3:#8A8273;
---ok:#7FA36B;
---display:"Playfair Display", Georgia, "Times New Roman", serif;
---corpo:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-color-scheme:dark;
+  color-scheme:dark;
+  --fundo:#090A0D;--texto:#F8F8F9;--suave:#C9CBD0;--apagado:#8B8E97;
+  --fio:rgba(255,255,255,.12);--borda:rgba(255,255,255,.22);--ouro:#C9A14A;
+  --cartao:linear-gradient(140deg,#1D1E23 0%,#0E0F12 62%);
+  --fonte:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
-*{box-sizing:border-box}
-html,body{background:var(--preto);color:var(--texto)}
-body{font-family:var(--corpo);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
-padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
-.wrap{max-width:640px;margin:0 auto}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:20px 8px;border-bottom:1px solid var(--linha)}
-.marca{font-family:var(--display);font-weight:700;letter-spacing:.32em;font-size:20px;color:var(--ouro);background:none;border:0;padding:0;cursor:pointer}
-.marca small{display:block;font-family:var(--corpo);font-weight:500;letter-spacing:.18em;font-size:10px;color:var(--texto-3);text-transform:uppercase;margin-top:2px}
-h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
-h1{font-size:clamp(30px,7vw,42px)}
-h2{font-size:clamp(22px,5vw,28px)}
-h3{font-size:19px}
-p{margin:0}
-.muted{color:var(--texto-2)}
-.tiny{font-size:13px;color:var(--texto-3)}
-.eyebrow{font:600 11px var(--corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
-section.tela{display:flex;flex-direction:column;gap:20px;padding-top:32px}
-.intro{display:flex;flex-direction:column;gap:12px}
-.letras{display:flex;gap:6px;font-family:var(--display);font-weight:700;font-size:15px;color:var(--texto-3);letter-spacing:.06em}
-.letras b{color:var(--ouro);font-weight:700}
-.trilhas{display:grid;gap:14px}
-.trilha{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--carvao);border:1px solid var(--linha);border-radius:14px;padding:20px;color:var(--texto);cursor:pointer;font:inherit}
-.trilha:hover,.trilha:focus-visible{border-color:var(--ouro);outline:none}
-.trilha .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--texto-3)}
-.trilha .ir{color:var(--ouro);font-weight:600;font-size:14px}
-a.btn{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ouro);color:var(--preto);border:0;border-radius:10px;padding:13px 20px;font:600 15px var(--corpo);cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible{outline:2px solid var(--pergaminho);outline-offset:2px}
-.btn[disabled]{opacity:.4;cursor:not-allowed}
-.btn.sec{background:none;color:var(--texto-2);border:1px solid var(--linha)}
-.btn.sec:hover{border-color:var(--texto-3);color:var(--texto)}
-.acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-label.campo{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--texto-2)}
-input[type=text],input[type=email],textarea,select{width:100%;background:var(--carvao);border:1px solid var(--linha);color:var(--texto);border-radius:10px;padding:12px 14px;font:15px var(--corpo)}
-textarea{min-height:96px;resize:vertical;line-height:1.5}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ouro)}
-.grade2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:520px){.grade2{grid-template-columns:1fr}}
-.opcoes{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--carvao);border:1px solid var(--linha);color:var(--texto-2);border-radius:999px;padding:8px 14px;font:500 14px var(--corpo);cursor:pointer}
-.chip[aria-pressed="true"]{border-color:var(--ouro);color:var(--ouro);background:var(--ouro-suave)}
-.chip:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-.progresso{display:flex;flex-direction:column;gap:8px}
-.barra{height:3px;background:var(--linha);border-radius:3px;overflow:hidden}
-.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--brasa),var(--ouro));transition:width .3s}
-.qtopo{display:flex;justify-content:space-between;font-size:13px;color:var(--texto-3);font-variant-numeric:tabular-nums}
-.letra-tag{display:inline-flex;align-items:center;gap:10px}
-.letra-tag .L{font-family:var(--display);font-weight:700;font-size:26px;color:var(--ouro);line-height:1}
-.letra-tag span{font:600 12px var(--corpo);letter-spacing:.16em;text-transform:uppercase;color:var(--texto-2)}
-.enunciado{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);line-height:1.3;min-height:3.9em}
-.escala{display:grid;gap:8px}
-.nota{display:flex;align-items:center;gap:14px;background:var(--carvao);border:1px solid var(--linha);border-radius:12px;padding:13px 16px;color:var(--texto);font:500 15px var(--corpo);cursor:pointer;text-align:left}
-.nota b{font-family:var(--display);color:var(--texto-3);font-size:18px;width:18px;text-align:center}
-.nota:hover{border-color:var(--texto-3)}
-.nota:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-.nota[aria-pressed="true"]{border-color:var(--ouro);background:var(--ouro-suave)}
-.nota[aria-pressed="true"] b{color:var(--ouro)}
-.radar-box{background:var(--carvao);border:1px solid var(--linha);border-radius:16px;padding:16px;display:flex;justify-content:center}
-.radar-box svg{width:100%;max-width:340px;height:auto}
-.pontos{display:grid;gap:10px}
-.ponto{display:grid;grid-template-columns:28px 1fr 46px;align-items:center;gap:12px}
-.ponto .L{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ouro);text-align:center}
-.ponto .nome{font-size:14px;color:var(--texto-2);display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
-.ponto .trilho{height:8px;background:var(--linha);border-radius:8px;overflow:hidden}
-.ponto .trilho i{display:block;height:100%;border-radius:8px;background:var(--ouro)}
-.ponto .trilho i.baixo{background:var(--brasa)}
-.ponto .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
-.destaques{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:520px){.destaques{grid-template-columns:1fr}}
-.dest{border:1px solid var(--linha);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.dest.forte{border-color:#C9A14A66}
-.dest.fraca{border-color:#A8431F88}
-.dest .rot{font:600 11px var(--corpo);letter-spacing:.16em;text-transform:uppercase;color:var(--texto-3)}
-.dest .qual{font-family:var(--display);font-size:22px}
-.leitura{display:flex;flex-direction:column;gap:14px}
-.leitura article{border-top:1px solid var(--linha);padding-top:14px;display:flex;flex-direction:column;gap:6px}
-.leitura article h3{display:flex;align-items:baseline;gap:10px}
-.nivel{font:600 11px var(--corpo);letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--linha);color:var(--texto-2)}
-.nivel.n0{border-color:var(--brasa);color:var(--brasa-viva)}
-.nivel.n2{border-color:var(--ouro);color:var(--ouro)}
-.aviso{border:1px solid var(--linha);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--texto-2);display:flex;flex-direction:column;gap:10px}
-.aviso.ok{border-color:#7FA36B66}
-.codigo{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--preto);border:1px solid var(--linha);border-radius:8px;padding:10px;word-break:break-all;max-height:90px;overflow:auto;color:var(--texto-2)}
-.bloco{background:var(--carvao);border:1px solid var(--linha);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--fonte);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance}
+button{font:inherit;color:inherit}
+.col{max-width:1188px;margin:0 auto;padding:0 24px}
+.estreita{max-width:720px;margin:0 auto;padding:0 20px}
+.bloco{padding:84px 0;border-bottom:1px solid var(--fio)}
+.rotulo{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--suave)}
+h2{font-size:clamp(1.8rem,4.2vw,2.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.12;margin-top:16px}
+.lead{font-size:clamp(1.02rem,1.6vw,1.16rem);color:var(--suave);max-width:38em;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:#F5F5F6;color:#0B0C0F;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:19px 26px;border-radius:9px;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn::after{content:"";width:11px;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%230B0C0F' stroke-width='1.3'%3E%3Cpath d='M1 11 11 1M4 1h7v7'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn:hover{background:#fff;transform:translateY(-1px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.sem-seta::after{display:none}
+.btn-linha{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:var(--texto);border:1px solid var(--borda);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:15px 20px;border-radius:9px;cursor:pointer;text-decoration:none}
+.btn-linha:hover{border-color:var(--suave)}
+.voltar{background:none;border:0;color:var(--apagado);font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.card{border:1px solid var(--borda);border-radius:14px;padding:24px 22px;background:var(--cartao)}
+.ind{font-size:11px;letter-spacing:.2em;color:var(--ouro);font-weight:500}
+.oculto{display:none!important}
+
+/* entrada */
+.hero{border-bottom:1px solid var(--fio)}
+.hero .col{position:relative;min-height:680px;display:flex;align-items:center;overflow:hidden}
+.hero-img{position:absolute;top:0;right:0;width:56%;height:100%;object-fit:cover;object-position:50% 14%;filter:saturate(.7) brightness(.82)}
+.hero .col::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--fundo) 42%,rgba(9,10,13,.72) 58%,rgba(9,10,13,.12) 88%),linear-gradient(0deg,var(--fundo) 0,rgba(9,10,13,0) 26%)}
+.marca{position:absolute;top:26px;left:24px;z-index:3;display:flex;align-items:center;gap:12px}
+.marca img{height:38px;width:auto}
+.marca span{font-size:11px;font-weight:600;letter-spacing:.24em;color:var(--suave)}
+.hero-txt{position:relative;z-index:2;max-width:640px;padding:120px 0 84px}
+h1{font-size:clamp(2.1rem,7.6vw,4.2rem);font-weight:800;letter-spacing:-.025em;line-height:1;text-transform:uppercase;margin-top:18px}
+h1 span{color:#D3D5DA}
+.hero .lead{max-width:31em;color:#D8D9DD}
+.nome-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.nome-form label{width:100%;font-size:13px;font-weight:600;color:var(--suave)}
+.nome-form input{flex:1 1 220px;background:#111216;border:1px solid var(--borda);border-radius:9px;color:var(--texto);font:16px var(--fonte);padding:17px 16px}
+.nome-form input::placeholder{color:var(--apagado)}
+.dados{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:26px;font-size:13px;font-weight:600}
+.dados li{border-left:1px solid rgba(255,255,255,.5);padding-left:12px;line-height:1.3}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.tres h3{font-size:1.25rem;font-weight:500;margin:12px 0 8px}
+.tres p{font-size:15px;color:var(--suave)}
+.bio{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:center}
+.bio img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.bio p.txt{color:var(--suave);font-size:16px;margin-top:14px;max-width:38em}
+footer{padding:56px 0 96px;text-align:center}
+footer img{height:120px;width:auto;margin:0 auto 18px}
+footer p{font-size:14px;color:var(--apagado)}
+
+/* teste */
+.topo{position:sticky;top:0;z-index:5;background:rgba(9,10,13,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--fio)}
+.topo .estreita{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.topo img{height:30px;width:auto}
+.letras{display:flex;gap:6px}
+.letras span{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--fio);border-radius:8px;font-size:14px;font-weight:700;color:#3A3C43;transition:all .5s}
+.letras span.acesa{color:var(--texto);border-color:var(--borda);background:#17181D}
+.letras span.a{border-style:dashed}
+.letras span.a.acesa{color:var(--ouro);border:1px solid var(--ouro);background:transparent;box-shadow:0 0 18px rgba(201,161,74,.25)}
+.tela{padding:34px 0 80px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--suave)}
+.barras{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 30px}
+.barras i{height:3px;background:#24262C;border-radius:3px;overflow:hidden;position:relative}
+.barras i b{position:absolute;inset:0 auto 0 0;background:var(--texto);transition:width .4s}
+.tag{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--borda);border-radius:999px;padding:6px 12px;color:var(--suave);margin-bottom:16px}
+.tag b{color:var(--ouro);font-weight:500}
+.pergunta{font-size:clamp(1.35rem,3.4vw,1.75rem);font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.instr{font-size:15px;color:var(--apagado);margin-top:10px}
+.opcoes{display:grid;gap:10px;margin-top:24px}
+.opcao{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:#111216;border:1px solid var(--fio);border-radius:12px;padding:16px 16px;cursor:pointer;font-size:16px;line-height:1.45;transition:border-color .2s,background .2s}
+.opcao:hover{border-color:var(--borda)}
+.opcao .l{flex:none;width:26px;height:26px;border:1px solid var(--borda);border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--suave)}
+.opcao.sel{border-color:var(--texto);background:#1A1B20}
+.opcao.sel .l{background:var(--texto);color:#0B0C0F;border-color:var(--texto)}
+.opcao[disabled]{cursor:default}
+.comentario{margin-top:22px;border-left:2px solid var(--ouro);background:#111216;border-radius:0 12px 12px 0;padding:18px 20px}
+.comentario p{font-size:16px;line-height:1.55}
+.comentario small{display:block;margin-top:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--apagado)}
+.nota-ex{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.nota-ex strong{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.nota-ex span{font-size:14px;color:var(--apagado)}
+.rodape-q{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.regua{margin-top:26px;background:#111216;border:1px solid var(--fio);border-radius:14px;padding:22px 20px}
+.regua .pontas{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--suave)}
+.regua .pontas span:last-child{text-align:right}
+.regua output{display:block;text-align:center;font-size:1.6rem;font-weight:800;margin:14px 0 8px}
+.regua input{width:100%;accent-color:#F5F5F6;height:28px}
+.regua .marcas{display:flex;justify-content:space-between;font-size:12px;color:var(--apagado)}
+.msg{margin-top:24px;background:#111216;border:1px solid var(--fio);border-radius:14px;padding:20px 18px;font-size:16px;line-height:2.1}
+.msg .rot{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--apagado);line-height:1.4;margin-bottom:8px}
+.trecho{background:none;border:0;padding:2px 3px;margin:0 1px;border-radius:5px;cursor:pointer;font-size:16px;line-height:1.5;color:var(--texto);text-align:left}
+.trecho:hover{background:#1C1D22}
+.trecho.sel{background:#2A2B31;box-shadow:inset 0 -2px 0 var(--suave)}
+.trecho.certo{background:rgba(201,161,74,.16);box-shadow:inset 0 -2px 0 var(--ouro)}
+.trecho.errado{text-decoration:line-through;text-decoration-color:var(--apagado)}
+.ordem{display:grid;gap:10px;margin-top:24px}
+.ordem li{display:flex;gap:12px;align-items:center;background:#111216;border:1px solid var(--fio);border-radius:12px;padding:14px 12px 14px 16px;font-size:15.5px;line-height:1.45}
+.ordem .n{flex:none;font-size:1.2rem;font-weight:700;color:var(--apagado);width:18px}
+.ordem .t{flex:1}
+.ordem .setas{display:flex;gap:6px;flex:none}
+.ordem .setas button{width:38px;height:38px;border-radius:8px;border:1px solid var(--borda);background:transparent;cursor:pointer;display:grid;place-items:center}
+.ordem .setas button:disabled{opacity:.25;cursor:default}
+.ordem li.ok{border-color:rgba(201,161,74,.6)}
+.liga{display:grid;gap:14px;margin-top:24px}
+.liga .versao{background:#111216;border:1px solid var(--fio);border-radius:12px;padding:14px 16px;font-size:15.5px}
+.liga .versao b{color:var(--ouro);font-weight:600;margin-right:6px}
+.liga .pessoa{border:1px solid var(--borda);border-radius:12px;padding:14px 16px}
+.liga .pessoa p{font-size:15.5px;font-weight:600}
+.liga .escolhas{display:flex;gap:8px;margin-top:10px}
+.liga .escolhas button{flex:1;border:1px solid var(--borda);background:transparent;border-radius:8px;padding:10px 0;font-weight:700;cursor:pointer}
+.liga .escolhas button.sel{background:var(--texto);color:#0B0C0F;border-color:var(--texto)}
+.etapa-fim{padding-top:40px}
+.etapa-fim .grande{display:flex;gap:10px;margin-bottom:28px}
+.etapa-fim .grande span{width:58px;height:58px;display:grid;place-items:center;border:1px solid var(--fio);border-radius:12px;font-size:22px;font-weight:800;color:#3A3C43}
+.etapa-fim .grande span.acesa{color:var(--texto);border-color:var(--borda);background:#17181D}
+.etapa-fim .grande span.a{border-style:dashed}
+.etapa-fim .grande span.a.acesa{color:var(--ouro);border:1px solid var(--ouro);background:transparent;box-shadow:0 0 24px rgba(201,161,74,.3)}
+.etapa-fim h2{margin-top:10px}
+
+/* relatório */
+.rel-topo{padding:34px 0 10px}
+.rel-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.indice{margin-top:26px;text-align:center;padding:38px 22px 30px}
+.indice .num{font-size:clamp(4.4rem,18vw,6.6rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.indice .de{font-size:14px;color:var(--apagado);margin-top:4px}
+.indice hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--borda),transparent);margin:24px auto;max-width:330px}
+.indice .faixa{font-size:1.25rem;font-weight:700}
+.indice .faixa-txt{font-size:16px;color:var(--suave);max-width:30em;margin:10px auto 0}
+.degraus{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px}
+.degraus div{border-top:3px solid #24262C;padding-top:8px;font-size:11.5px;color:var(--apagado);line-height:1.3;text-align:left}
+.degraus div.aqui{border-color:var(--ouro);color:var(--texto)}
+.secao{margin-top:46px}
+.secao h2{font-size:clamp(1.5rem,3.6vw,2.1rem)}
+.cs{display:grid;gap:16px;margin-top:22px}
+.c .linha{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.c .linha b{font-size:16px;font-weight:600}
+.c .linha span{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.c .barra{height:6px;background:#1C1D22;border-radius:6px;margin:8px 0 6px;overflow:hidden}
+.c .barra i{display:block;height:100%;background:var(--texto);border-radius:6px}
+.c.trava .barra i{background:var(--apagado)}
+.c p{font-size:14.5px;color:var(--apagado)}
+.trava-box h3{font-size:1.35rem;font-weight:700;line-height:1.25;margin-top:10px}
+.trava-box p{color:var(--suave);margin-top:12px;font-size:16px}
+.trava-box ul{margin-top:16px;display:grid;gap:8px}
+.trava-box li{font-size:15.5px;padding-left:16px;position:relative}
+.trava-box li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--suave)}
+.frase{font-size:1.15rem;line-height:1.7;margin-top:14px}
+.frase mark{background:rgba(255,255,255,.1);color:var(--texto);box-shadow:inset 0 -2px 0 var(--apagado);padding:1px 3px;border-radius:4px}
+.porque{margin-top:16px;display:grid;gap:10px}
+.porque li{font-size:15px;color:var(--suave)}
+.porque li b{color:var(--texto);font-weight:600}
+.versao-boa{margin-top:18px;border:1px solid rgba(201,161,74,.55);border-radius:12px;padding:16px 18px}
+.versao-boa small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin-bottom:6px}
+.plano{display:grid;gap:12px;margin-top:22px}
+.plano .card h3{font-size:1.15rem;font-weight:700;margin:10px 0 8px}
+.plano .card p{font-size:15.5px;color:var(--suave)}
+.carta{margin-top:22px;padding:30px 24px}
+.carta p{font-size:16.5px;line-height:1.7}
+.carta p+p{margin-top:14px}
+.carta .ass{margin-top:24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--apagado)}
+.passo{margin-top:22px;text-align:center;padding:40px 24px 32px}
+.passo .prog{font-size:clamp(2rem,7vw,2.8rem);font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin-top:12px}
+.passo p{color:var(--suave);max-width:30em;margin:12px auto 0}
+.passo .imersao{margin-top:24px;padding-top:22px;border-top:1px solid var(--fio);font-size:15px}
+.passo .btn{margin-top:24px;width:100%}
+.portao{margin-top:26px;text-align:center;padding:34px 22px}
+.portao h3{font-size:1.35rem;font-weight:700}
+.portao p{color:var(--suave);margin:10px auto 0;max-width:28em;font-size:15.5px}
+.portao .btn{margin-top:22px;width:100%}
+.zapico{width:18px;height:18px}
+
+@media (max-width:820px){
+  .bloco{padding:58px 0}
+  .hero .col{display:block;min-height:0;padding:0}
+  .hero-img{position:relative;width:100%;height:330px;object-position:50% 12%}
+  .hero .col::before{inset:0 0 auto 0;height:331px;background:linear-gradient(180deg,rgba(9,10,13,.55) 0,rgba(9,10,13,0) 30%,rgba(9,10,13,.25) 62%,var(--fundo) 100%)}
+  .marca{top:18px}
+  .hero-txt{padding:0 24px 56px;margin-top:-58px}
+  .nome-form .btn{width:100%}
+  .tres{grid-template-columns:1fr}
+  .bio{grid-template-columns:1fr;gap:28px}
+  .bio img{max-width:340px;aspect-ratio:1/1;object-position:50% 20%}
+}
+@media (max-width:480px){
+  .letras span{width:28px;height:28px;font-size:12px}
+  .topo img{height:24px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .topo,.rel-acoes,.portao,.passo .btn,.voltar{display:none!important}
+  .card{background:#fff;border-color:#ccc}
+  .c .barra{background:#eee}.c .barra i{background:#111}
+  .indice .faixa-txt,.lead,.c p,.trava-box p,.porque li,.plano .card p,.passo p{color:#333}
+  .frase mark{background:#eee;color:#111}
+  .secao{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-<button class="marca" id="home-btn" type="button">FORJA<small>Diagnóstico de comunicação</small></button>
+
+<div id="entrada">
+<header class="hero">
+  <div class="col">
+    <img class="hero-img" src="img/tiago.jpg" alt="Tiago da Motta" width="900" height="1125">
+    <div class="marca"><img src="img/emblema.png" alt=""><span>MÉTODO F.O.R.J.A.</span></div>
+    <div class="hero-txt">
+      <p class="rotulo">Diagnóstico gratuito</p>
+      <h1>Quanto a sua comunicação <span>está te custando?</span></h1>
+      <p class="lead">Vinte perguntas, cerca de oito minutos. Você sai com o seu Índice de Autoridade, a trava que mais pesa na sua comunicação hoje e um plano de 90 dias para destravar.</p>
+      <form class="nome-form" id="form-nome">
+        <label for="nome">Como posso te chamar?</label>
+        <input id="nome" name="nome" autocomplete="given-name" placeholder="Seu primeiro nome" maxlength="40" required>
+        <button class="btn" type="submit">Começar o meu diagnóstico</button>
+      </form>
+      <ul class="dados"><li>Gratuito</li><li>Resultado na hora</li><li>Relatório em PDF</li></ul>
+    </div>
+  </div>
 </header>
-<main id="app"></main>
+<main>
+<section class="bloco">
+  <div class="col">
+    <p class="rotulo">Como funciona</p>
+    <h2>O interno aparece no externo.</h2>
+    <p class="lead">Cada etapa mede se o que acontece por dentro, o que você pensa, sente e decide, está alinhado com o que os outros veem e ouvem de você. Quando os dois batem, as pessoas confiam. Quando não batem, elas percebem, mesmo sem saber explicar.</p>
+    <div class="tres">
+      <article class="card"><p class="ind">01</p><h3>Você responde</h3><p>Situações reais, com um toque. Algumas valem nota.</p></article>
+      <article class="card"><p class="ind">02</p><h3>O diagnóstico mostra</h3><p>Onde o que você pensa e sente chega inteiro ao outro, e onde se perde no caminho.</p></article>
+      <article class="card"><p class="ind">03</p><h3>Você recebe o caminho</h3><p>O seu índice, a sua trava e o que fazer nos próximos 90 dias.</p></article>
+    </div>
+  </div>
+</section>
+<section class="bloco">
+  <div class="col bio">
+    <img src="img/palco.jpg" alt="Tiago da Motta conduzindo um grupo" width="1122" height="1402" loading="lazy">
+    <div>
+      <p class="rotulo">Quem criou o diagnóstico</p>
+      <h2>Tiago da Motta</h2>
+      <p class="txt">Quase 20 anos em vendas e gestão. Criador do Método F.O.R.J.A., de comunicação para quem lidera, vende e precisa ser seguido.</p>
+      <p style="margin-top:28px"><a class="btn" href="#topo-entrada" id="cta2">Fazer o meu diagnóstico</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><img src="img/logo.png" alt="Método F.O.R.J.A." loading="lazy"><p>ometodoforja.com.br</p></footer>
 </div>
+
+<div id="app" class="oculto">
+  <div class="topo"><div class="estreita">
+    <img src="img/emblema.png" alt="Método F.O.R.J.A.">
+    <div class="letras" aria-label="Letras do método">
+      <span data-l="F">F</span><span data-l="O">O</span><span data-l="R">R</span><span data-l="J">J</span><span data-l="A" class="a">A</span>
+    </div>
+  </div></div>
+  <div class="estreita"><div id="tela" class="tela" aria-live="polite"></div></div>
+</div>
+
 <script>
 (function(){
 "use strict";
-const LETRAS = [
-{k:"F", nome:"Fundamento", verbo:"o que você é por dentro"},
-{k:"O", nome:"Orientação", verbo:"para onde a sua fala vai"},
-{k:"R", nome:"Repertório", verbo:"o que você tem para contar"},
-{k:"J", nome:"Juízo", verbo:"como você lê o outro"},
-{k:"A", nome:"Autoridade", verbo:"o peso da sua palavra"}
+var WHATS = "5548996704363";
+var ASS = "Tiago da Motta";
+var ETAPAS = [
+  {l:"F", nome:"Quem você é quando se comunica", dentro:"Por dentro: quem você é e no que você acredita. Por fora: como você se apresenta e se cumpre o que diz."},
+  {l:"O", nome:"Para onde a sua comunicação leva", dentro:"Por dentro: a clareza sobre o que você quer. Por fora: a direção que os outros conseguem seguir."},
+  {l:"R", nome:"O que você tem para contar", dentro:"Por dentro: o que você viveu, errou e aprendeu. Por fora: as histórias e as provas que você conta."},
+  {l:"J", nome:"Como você lê a sala", dentro:"Por dentro: como você lê a si mesmo e o outro. Por fora: o tom e o momento que você escolhe."},
+  {l:"X", nome:"Onde a sua comunicação acontece", dentro:"Quatro perguntas rápidas. Elas não mudam a sua nota, mudam o que eu vou te indicar."}
 ];
-const ESCALA = ["Nunca","Raramente","Às vezes","Quase sempre","Sempre"];
-const PERGUNTAS = {
-domine: [
-{l:"F", t:"Consigo dizer em uma frase no que eu acredito e o que eu não negocio como líder."},
-{l:"F", t:"As decisões que tomo no dia a dia batem com os valores que eu cobro do time."},
-{l:"F", t:"Quando estou sob pressão, falo coisas que depois não reconheço como minhas.", inv:true},
-{l:"F", t:"Quando algo dá errado na operação, olho primeiro para a minha parte antes de procurar culpados."},
-{l:"F", t:"O meu time sabe dizer o que eu defendo, mesmo quando eu não estou na sala."},
-{l:"O", t:"O meu time sabe para onde a empresa vai nos próximos 12 meses e por quê."},
-{l:"O", t:"Toda semana, o time sabe o que vem primeiro e o que pode esperar."},
-{l:"O", t:"Passo mais tempo apagando incêndio do que conduzindo o que eu planejei.", inv:true},
-{l:"O", t:"Quando eu dou uma direção, ela chega igual em quem está na ponta."},
-{l:"O", t:"Se eu sumir por duas semanas, a operação continua andando na direção certa."},
-{l:"R", t:"Dou feedback difícil olhando no olho, com fato e exemplo, sem esperar a avaliação do semestre."},
-{l:"R", t:"Conto a história da empresa e das minhas decisões com casos reais, e as pessoas querem fazer parte."},
-{l:"R", t:"Na hora de convencer o time ou um sócio, fico só em número e argumento, e ninguém enxerga o cenário.", inv:true},
-{l:"R", t:"Cada pessoa-chave do meu time tem um plano de desenvolvimento que eu acompanho de perto."},
-{l:"R", t:"Quando surge um conflito no time, sei conduzir a conversa e não fico torcendo para passar sozinho."},
-{l:"J", t:"Percebo quando alguém concorda com a boca, mas discorda com o corpo."},
-{l:"J", t:"Decisões importantes eu tomo por critério e dado, e não pelo humor do dia ou por quem pressiona mais."},
-{l:"J", t:"Em conversas tensas, perco o controle do tom e me arrependo depois.", inv:true},
-{l:"J", t:"Sei a hora de falar, a hora de calar e a hora de cobrar."},
-{l:"J", t:"Quando alguém quebra um padrão combinado, trato no mesmo dia, mesmo que seja alguém de quem eu gosto."}
-],
-grupo: [
-{l:"F", t:"Sei dizer, sem enrolar, no que eu acredito e o que eu não negocio."},
-{l:"F", t:"O que eu falo e o que eu faço contam a mesma história."},
-{l:"O", t:"Antes de uma conversa importante, organizo o que quero dizer."},
-{l:"O", t:"As pessoas entendem o que eu quis dizer de primeira, sem eu precisar repetir."},
-{l:"R", t:"Tenho histórias da minha vida que uso para explicar o que eu penso."},
-{l:"R", t:"Quando conto uma história, as pessoas prestam atenção até o fim."},
-{l:"J", t:"Percebo pelo rosto e pelo tom de voz quando a pessoa perdeu o interesse."},
-{l:"J", t:"Quando vejo que a conversa não está indo bem, mudo o jeito de falar na hora."}
-]
-};
-const ABERTAS_DOMINE = [
-{k:"resultado", t:"Que resultado concreto você quer ter daqui a 6 meses?", ph:"Ex.: time batendo meta sem eu precisar cobrar todo dia."},
-{k:"conversa", t:"Qual conversa difícil você está adiando hoje?", ph:"Com quem e sobre o quê."},
-{k:"custo", t:"No último ano, em que situação a sua comunicação mais te custou dinheiro, gente ou tempo?", ph:"Conte o que aconteceu."}
+function faixaRegua(v,a,b,c){return v<=4?a:(v<=7?b:c);}
+
+var Q = [
+ {e:0,tipo:"escolha",id:"q1",txt:"Alguém que você acabou de conhecer pergunta: “O que você faz?”. O que sai da sua boca?",
+  op:[
+   {t:"“Trabalho com vendas, essas coisas… é meio difícil de explicar.”",p:0,c:"Se nem você consegue explicar, o outro não vai conseguir te indicar.",m:[["essas coisas","deixa vago o que você faz."],["é meio difícil de explicar","avisa que nem você sabe dizer."]]},
+   {t:"“Sou gestor comercial numa empresa de médio porte.”",p:40,c:"Cargo diz onde você senta. Não diz o que você resolve.",m:[["Sou gestor comercial","diz o cargo e esconde o que você resolve."]]},
+   {t:"“Ajudo empresas a vender mais organizando o time comercial. Hoje cuido de 12 pessoas.”",p:100,c:"O que você resolve e o tamanho disso, numa frase. Quem ouve já sabe por que te procurar."},
+   {t:"“Faço um pouco de tudo, sabe? Comercial, gestão, um pouco de marketing…”",p:20,c:"Quem faz tudo, na cabeça do outro, vira referência em nada.",m:[["um pouco de tudo","dilui o que você entrega."],["sabe?","pede aprovação no meio da apresentação."]]},
+   {t:"“Sou o melhor no que eu faço. Pode perguntar para qualquer um.”",p:30,c:"Firmeza sem prova soa como propaganda, e a sala desconfia.",m:[["Sou o melhor no que eu faço","afirma sem mostrar nenhuma prova."],["Pode perguntar para qualquer um","passa para os outros a prova que era sua."]]}
+  ]},
+ {e:0,tipo:"regua",id:"q2",txt:"O que você fala na reunião e o que você faz na semana seguinte…",a:"são coisas bem diferentes",b:"são exatamente a mesma coisa",
+  c:function(v){return faixaRegua(v,"Cada promessa que não vira ação tira peso da próxima frase que você disser.","Está perto. O time percebe a diferença, mesmo quando ninguém comenta.","É isso que faz as pessoas acreditarem em você antes de você terminar a frase.");}},
+ {e:0,tipo:"multi",id:"q3",txt:"Quais dessas frases você disse no último mês?",instr:"Marque tudo o que se aplica. Ninguém está vendo.",nenhuma:true,
+  op:["“Depois eu vejo isso.”","“Pode deixar comigo.” (e ficou para depois)","“Não sou muito bom em falar em público.”","“Não sei se sou a pessoa certa para isso.”","“Isso não é comigo.”","Nenhuma dessas"],
+  nota:function(s){if(s.indexOf(5)>-1)return 100;return Math.max(0,100-20*s.length);},
+  c:function(s){return s.indexOf(5)>-1?"Ou você está muito atento, ou foi generoso consigo mesmo. O exercício da próxima tela tira a dúvida.":"Cada uma dessas frases ensina o outro a confiar um pouco menos em você.";}},
+ {e:0,tipo:"toque",id:"q4",titulo:"O que ninguém consegue provar",txt:"Esta é a descrição de um líder no LinkedIn. Toque nos trechos que qualquer pessoa poderia escrever sobre si mesma.",rot:"Perfil no LinkedIn",
+  partes:[["Líder ",0],["apaixonado por pessoas",1],[" e ",0],["focado em resultados",1],[". ",0],["Mais de 15 anos de experiência no mercado.",2],[" ",0],["Formou 6 gerentes que hoje comandam as próprias equipes.",-1],[" ",0],["Comunicador nato e inspirador.",1],[" ",0],["Reduziu a rotatividade do time de 40% para 12% em dois anos.",-1],[" ",0],["Movido por desafios.",1]],
+  fim:"Sem os adjetivos, sobra isto: “Formou 6 gerentes que hoje comandam as próprias equipes. Reduziu a rotatividade do time de 40% para 12% em dois anos.” Adjetivo é o que você diz de você. Fato é o que o outro repete sobre você."},
+
+ {e:1,tipo:"escolha",id:"q5",txt:"A meta do mês está atrasada e você vai abrir a reunião com o time. O que você diz primeiro?",
+  op:[
+   {t:"“Pessoal, vamos lá, a gente precisa dar uma acelerada, né? O mês tá difícil.”",p:20,c:"Ânimo sem número vira barulho. Todo mundo concorda e ninguém sabe o que fazer.",m:[["dar uma acelerada, né?","pede um esforço sem dizer qual, e termina pedindo concordância."],["tá difícil","descreve o problema e não diz o que fazer com ele."]]},
+   {t:"“Faltam 9 vendas em 12 dias. Cada um sai daqui com 3 visitas marcadas até sexta. Eu acompanho no fim de cada dia.”",p:100,c:"Número, prazo e tarefa por pessoa. Ninguém sai da sala com dúvida."},
+   {t:"“Antes de falar da meta, quero entender como cada um está se sentindo.”",p:40,c:"Ouvir é bom. Abrir por aí quando o prazo aperta faz a meta virar assunto secundário.",m:[["Antes de falar da meta","adia justamente o assunto que precisava abrir a reunião."]]},
+   {t:"“Vou mostrar os números do mês e depois a gente discute o que dá para fazer.”",p:50,c:"Mostrar o problema é diferente de dar a direção. Quem decide o caminho?",m:[["depois a gente discute","deixa a direção para depois, e ninguém sabe quem decide."]]},
+   {t:"“Quem não bater a meta vai ter que se explicar.”",p:10,c:"Ameaça funciona por uma semana. Depois o time aprende a esconder número.",m:[["vai ter que se explicar","troca direção por ameaça."]]}
+  ]},
+ {e:1,tipo:"regua",id:"q6",txt:"Quando você explica alguma coisa, as pessoas…",a:"pedem para você repetir",b:"entendem de primeira",
+  c:function(v){return faixaRegua(v,"Quando precisa repetir, o problema raramente está em quem ouve. Está na ordem em que você fala.","Quase sempre funciona. O que falta é o “quase” sair da frase.","Entender de primeira economiza a coisa mais cara de uma equipe: o tempo de todo mundo junto.");}},
+ {e:1,tipo:"multi",id:"q7",txt:"No fim das suas reuniões, o que costuma acontecer?",instr:"Marque tudo o que se aplica.",
+  op:["Cada um sai com uma tarefa e um prazo","Eu mesmo mando um resumo por escrito","Alguém pergunta: “Então, o que a gente decidiu?”","A reunião acaba porque o horário acabou","Marcamos outra reunião para decidir","O mesmo assunto volta na reunião seguinte"],
+  nota:function(s){var n=50;s.forEach(function(i){n+= i<2?25:-15;});return Math.max(0,Math.min(100,n));},
+  c:function(){return "Reunião boa se mede no dia seguinte, não quando ela termina.";}},
+ {e:1,tipo:"ordem",id:"q8",titulo:"Coloque na ordem",txt:"Você vai mandar um áudio para o time explicando uma mudança. Coloque os trechos na ordem que faz todo mundo agir.",
+  itens:{a:"A partir de segunda, todo lead novo recebe resposta em até uma hora.",b:"Hoje, metade dos nossos leads espera mais de um dia pelo primeiro contato.",c:"Cada um fica com uma janela fixa de atendimento, que eu mando na planilha.",d:"Na primeira semana, eu acompanho o tempo de resposta todo fim de tarde.",e:"Até as 18h de hoje, me respondam com o melhor horário de vocês."},
+  inicio:["b","c","e","a","d"],certo:["a","b","c","d","e"],modo:"posicao",
+  fim:"Num áudio, quem ouve decide logo no começo se vai prestar atenção. Se a decisão fica para o fim, parte do time já parou de ouvir. Decisão primeiro, pedido por último."},
+
+ {e:2,tipo:"escolha",id:"q9",txt:"O cliente diz: “Está caro.” O que você responde?",
+  op:[
+   {t:"“Mas olha, a qualidade compensa, pode confiar.”",p:20,c:"Pedir confiança é o caminho mais curto para perder a venda. Confiança vem de prova.",m:[["pode confiar","pede confiança no lugar de mostrar prova."]]},
+   {t:"“Entendo. Vou ver se consigo um desconto.”",p:10,c:"Desconto como primeira resposta avisa o cliente de que o preço era chute.",m:[["Vou ver se consigo um desconto","entrega preço antes de mostrar valor."]]},
+   {t:"“Mês passado um cliente achou o mesmo. Fizemos a conta juntos e em seis meses ele recuperou o valor. Quer fazer essa conta comigo?”",p:100,c:"Um caso real, um resultado e um convite. Você não discutiu preço, mostrou valor."},
+   {t:"“Comparado com o mercado, a gente está na média.”",p:40,c:"Ninguém paga mais para comprar a média.",m:[["a gente está na média","coloca você no meio de todo mundo."]]},
+   {t:"“Caro comparado com o quê?”",p:60,c:"Boa pergunta para abrir a conversa. Agora falta a história que fecha.",m:[["Caro comparado com o quê?","abre bem, mas para antes da história que prova."]]}
+  ]},
+ {e:2,tipo:"regua",id:"q10",txt:"Quando você precisa convencer alguém, você usa…",a:"só a minha opinião",b:"casos reais que provam o que eu digo",
+  c:function(v){return faixaRegua(v,"Opinião se discute. Um caso real a pessoa lembra e repete.","Você tem os casos. Falta contar com a mesma segurança com que você argumenta.","Quem prova com histórias reais encurta qualquer negociação.");}},
+ {e:2,tipo:"multi",id:"q11",txt:"Quais destas você tem prontas, para contar sem precisar pensar?",instr:"Marque tudo o que se aplica.",nenhuma:true,
+  op:["A história de um cliente que você ajudou","Um erro seu e o que você aprendeu com ele","O número que melhor resume o seu trabalho","Por que você faz o que faz","O que acontece com quem não segue o seu conselho","Nenhuma pronta"],
+  nota:function(s){if(s.indexOf(5)>-1)return 0;return Math.min(100,20*s.length);},
+  c:function(){return "Quem tem história pronta não depende de inspiração na hora mais importante. No relatório você vê quais estão faltando.";}},
+ {e:2,tipo:"ordem",id:"q12",titulo:"Qual convence mais",txt:"O assunto é o mesmo: ligar para o lead no dia seguinte à visita. Ordene as três versões da mais forte para a mais fraca.",
+  itens:{v1:"“Follow-up no dia seguinte é importante. Façam, por favor.”",v2:"“Lead que recebe retorno no dia seguinte fecha mais. Os números do último trimestre mostram isso.”",v3:"“Semana passada a Carla ligou para um lead no dia seguinte à visita. Ele disse que ia fechar com outra empresa, que tinha ligado antes. Ela virou a venda na mesma ligação. Este mês, cinco das oito vendas dela vieram assim.”"},
+  inicio:["v1","v2","v3"],certo:["v3","v2","v1"],modo:"tudo",
+  fim:"Número informa. História faz a pessoa se enxergar na cena. Quando os dois vêm juntos, o time entende e faz."},
+
+ {e:3,tipo:"escolha",id:"q13",txt:"No meio da sua apresentação, o cliente cruza os braços e pega o celular. Você…",
+  op:[
+   {t:"Continua. Ainda faltam os slides mais importantes.",p:10,c:"Ele já saiu da sala, só o corpo ficou. Os slides importantes vão falar sozinhos.",m:[["Continua.","segue o roteiro e perde a pessoa."]]},
+   {t:"Acelera para terminar logo.",p:20,c:"Acelerar avisa que você também percebeu, e que vai fingir que não.",m:[["Acelera","mostra que você percebeu e preferiu fugir."]]},
+   {t:"Para e pergunta: “Até aqui, isso faz sentido para o que você precisa?”",p:100,c:"Você trouxe a pessoa de volta e ainda descobriu o que importa para ela."},
+   {t:"Faz uma piada para descontrair.",p:40,c:"Às vezes funciona. Mas o motivo dos braços cruzados continua lá.",m:[["Faz uma piada","alivia o clima e deixa o motivo intocado."]]},
+   {t:"Fala mais alto e com mais energia.",p:30,c:"Volume não devolve atenção. Pergunta devolve.",m:[["Fala mais alto","aumenta o volume quando faltava uma pergunta."]]}
+  ]},
+ {e:3,tipo:"liga",id:"q14",titulo:"A mesma frase em três tons",txt:"A frase é sempre esta: “Isso precisa estar pronto até sexta.” Ligue cada versão à pessoa certa.",
+  versoes:{a:"“Sei que é o seu primeiro projeto. Isso precisa estar pronto até sexta, e eu vou estar do seu lado até lá.”",b:"“Você tem razão de estar incomodado. Isso precisa estar pronto até sexta, e eu assumo esse prazo.”",c:"“Isso precisa estar pronto até sexta. Quinta às 17h eu quero ver o que já está feito.”"},
+  pessoas:["Um vendedor novo e inseguro","Um sócio irritado com o atraso","Um vendedor experiente que sempre deixa para a última hora"],certo:["a","b","c"],
+  fim:"O conteúdo não mudou. Mudou o que cada pessoa precisava ouvir junto com ele. É isso que faz a mesma ordem ser aceita ou virar resistência."},
+ {e:3,tipo:"regua",id:"q15",txt:"Antes de uma conversa importante, você pensa em quem vai te ouvir…",a:"nunca, falo do mesmo jeito com todo mundo",b:"sempre, ajusto a forma a cada pessoa",
+  c:function(v){return faixaRegua(v,"Falar igual com todo mundo parece coerência. Na prática, metade da sala ouve outra coisa.","Você ajusta quando lembra. O ganho está em fazer isso antes, e não no meio da conversa.","Pensar em quem ouve antes de abrir a boca é o que gera rapport de verdade.");}},
+ {e:3,tipo:"multi",id:"q16",txt:"Quando a conversa esquenta, o que acontece com você?",instr:"Marque tudo o que se aplica.",
+  op:["Levanto a voz","Respondo rápido demais","Fico quieto e depois me arrependo do que não disse","Mando mensagem em vez de conversar","Peço um tempo e volto com a cabeça fria","Repito o que o outro disse antes de responder"],
+  nota:function(s){var n=50;s.forEach(function(i){n+= i>=4?25:-15;});return Math.max(0,Math.min(100,n));},
+  c:function(){return "Conversa difícil se ganha escolhendo a hora e o tom, mais do que as palavras.";}},
+
+ {e:4,tipo:"multi",id:"q17",txt:"Onde a sua comunicação mais pesa no dia a dia?",instr:"Marque tudo o que se aplica.",ctx:true,
+  op:["Liderando um time","Vendendo e negociando","Em palco, aulas ou eventos","Com sócios e diretoria","Em vídeos e redes sociais"],
+  c:function(){return "Entendido. O seu plano vai puxar exemplos daí.";}},
+ {e:4,tipo:"escolha",id:"q18",txt:"Quantas pessoas dependem da sua direção hoje?",ctx:true,
+  op:[{t:"Ninguém ainda",c:"Anotado. Liderar muda o peso de cada palavra."},{t:"De 1 a 5",c:"Anotado. Liderar muda o peso de cada palavra."},{t:"De 6 a 20",c:"Anotado. Liderar muda o peso de cada palavra."},{t:"Mais de 20",c:"Anotado. Liderar muda o peso de cada palavra."}]},
+ {e:4,tipo:"escolha",id:"q19",txt:"Nos últimos 12 meses, quanto você acha que perdeu por causa da forma como você se comunica?",ctx:true,
+  op:[{t:"Nada que eu tenha percebido",c:"Às vezes a perda é justamente o que não chegou a acontecer."},{t:"Uma oportunidade ou outra",c:"Uma ou outra por ano, ao longo de uma carreira, vira muita coisa."},{t:"Clientes ou negócios que eu deveria ter fechado",c:"Esse é o custo mais fácil de medir, e o mais fácil de recuperar."},{t:"Uma promoção, um cargo ou uma sociedade",c:"Esse é o custo que mais pesa, porque muda os anos seguintes."},{t:"Prefiro nem fazer essa conta",c:"Essa resposta diz bastante. O relatório faz a conta com você."}]},
+ {e:4,tipo:"escolha",id:"q20",txt:"Se você fosse começar agora, qual formato faria mais sentido?",ctx:true,
+  op:[{t:"No meu ritmo, com um encontro em grupo por mês",c:"Entendido. Vou te indicar o caminho que respeita isso."},{t:"Em turma pequena, praticando com outras pessoas",c:"Entendido. Vou te indicar o caminho que respeita isso."},{t:"Acompanhamento individual, direto com o Tiago",c:"Entendido. Vou te indicar o caminho que respeita isso."},{t:"Ainda estou só conhecendo",c:"Entendido. Vou te indicar o caminho que respeita isso."}]}
 ];
-const FOCOS = ["Falar em público","Vender e negociar","Conduzir equipe","Conversas difíceis","Redes sociais e conteúdo","Família e relacionamentos"];
-const LEITURAS = {
-F:["Você ainda fala mais a partir do que esperam de você do que a partir do que acredita. Quando o que está dentro não está claro, a fala oscila. O primeiro passo é colocar no papel no que você acredita e o que não negocia.",
-"Você sabe quem é, mas isso nem sempre aparece quando fala, principalmente sob pressão. O trabalho agora é fazer a fala e as atitudes contarem a mesma história.",
-"O seu fundamento está firme. As pessoas sabem o que esperar de você. Use isso para virar referência e levar esses valores para quem está à sua volta."],
-O:["Muitas vezes você começa a falar antes de saber aonde quer chegar. A mensagem sai longa e chega diferente do que você pensou. Antes de cada conversa, defina o que a pessoa precisa entender e fazer.",
-"Você organiza bem as ideias, mas nem sempre ajusta o caminho para quem está ouvindo. O próximo passo é escolher a rota certa para cada pessoa e cada conversa.",
-"Você sabe para onde vai e leva as pessoas junto. A sua fala tem começo, meio e direção."],
-R:["Você tem mais histórias do que imagina, mas ainda não usa. Sem repertório, a fala fica em argumento e número, e o outro não enxerga o cenário. Comece listando as experiências que te formaram.",
-"Você já conta histórias, mas falta estrutura para prender a atenção e fazer o outro se ver nelas. É hora de passar do storytelling para o storyselling.",
-"As suas histórias convencem e inspiram. Use o repertório para vender, formar pessoas e contar a história do que você constrói."],
-J:["Você foca tanto no que vai dizer que deixa passar os sinais de quem está ouvindo. O ponto de partida é observar: rosto, tom, postura, e também os seus.",
-"Você percebe os sinais, mas ainda demora para mudar a rota no meio da conversa. O trabalho é ajustar tom, ritmo e argumento na hora.",
-"Você lê pessoas e ambientes com precisão e sabe a hora de falar e a hora de calar. Isso é raro."],
-A:["A sua palavra ainda não tem o peso que pode ter. Autoridade não se pede, se forja: ela cresce quando as outras quatro letras ficam firmes.",
-"As pessoas já te ouvem, mas ainda não te procuram nem te seguem como poderiam. O próximo passo é ser lembrado e escolhido.",
-"A sua palavra tem peso. Agora o desafio é transformar isso em cultura e legado."]
-};
-const LEITURAS_DOMINE = {
-F:["Hoje o cargo pesa mais do que a maturidade para sustentá-lo. Sob pressão, o time vê uma versão sua que você não escolheria. O ponto de partida é encarar os próprios padrões e assumir a sua parte.",
-"Você sabe quem é como líder, mas isso nem sempre aparece nas decisões e no tom. O trabalho agora é fazer valores, decisões e fala contarem a mesma história para o time.",
-"Os seus princípios estão claros e o time sabe o que você defende. O próximo passo é transformar isso em cultura que funciona mesmo sem você na sala."],
-O:["Você está mais reagindo aos problemas do time do que conduzindo. Sem direção e prioridade claras, tudo vira urgência e tudo volta para a sua mesa.",
-"Existe direção, mas ela perde força no caminho até a ponta e ainda depende da sua presença. O próximo passo é rotina de acompanhamento e prioridades que o time repete sem você.",
-"O time sabe para onde vai, o que vem primeiro e por quê. Agora é fazer a operação depender cada vez menos de você."],
-R:["A sua experiência ainda é a sua única ferramenta. Feedback, conflito e desenvolvimento de gente acontecem no improviso, e o time sente.",
-"Você já tem ferramentas, mas usa de forma irregular. O trabalho é transformar feedback, conversas difíceis e histórias em rotina de gestão.",
-"Você conduz conversas, desenvolve pessoas e usa histórias para convencer. Agora é formar outros líderes com esse arsenal."],
-J:["Muitas decisões estão saindo no impulso, na pressão ou na conveniência, e padrões combinados estão sendo tolerados. O ponto de partida é decidir por critério e segurar a reação antes de falar.",
-"Você lê bem as pessoas, mas ainda cede quando a pressão aperta ou quando o problema é com alguém próximo. O trabalho é sustentar o padrão e decidir com dado.",
-"Você decide com critério, sustenta o padrão e sabe a hora de falar, calar e cobrar. Isso dá segurança ao time."],
-A:["A sua liderança ainda depende de você estar presente. Autoridade não vem do cargo: ela se forja quando as quatro dimensões ficam firmes.",
-"O time te respeita, mas ainda gira em torno de você. O próximo passo é ser seguido, e não só obedecido.",
-"A sua palavra é seguida. Agora o desafio é formar líderes e deixar cultura e legado."]
-};
-function leiturasDe(trilha){ return trilha==="domine" ? LEITURAS_DOMINE : LEITURAS; }
-const CONCEITOS = [
-{k:"Coerência", de:"F", t:"o que você é bate com o que você fala"},
-{k:"Clareza", de:"O", t:"as pessoas te entendem de primeira"},
-{k:"Credibilidade", de:"R", t:"as suas histórias provam o que você diz"},
-{k:"Conexão", de:"J", t:"o outro se sente ouvido e entendido"},
-{k:"Confiança", de:"FORJ", t:"a soma dos quatro: as pessoas te ouvem e voltam"}
+
+var FIM_ETAPA = [
+  "a letra F acendeu. Agora a pergunta muda: quando você termina de falar, as pessoas sabem o que fazer?",
+  "a letra O acendeu. Você já sabe se as pessoas te entendem. Agora vem a pergunta mais difícil: elas acreditam em você?",
+  "a letra R acendeu. Eu já perdi uma venda de 16 milhões por causa de um sorriso de canto de boca. Na próxima etapa você vai entender por quê.",
+  "as quatro letras acenderam. Faltam quatro perguntas rápidas sobre onde a sua comunicação acontece. Elas não mudam a sua nota, mudam o que eu vou te indicar."
 ];
-const FASE_DOMINE = {
-F:{fase:"Fogo", no:"no Fogo", sem:"semanas 1 a 5", t:"autoliderança, identidade e responsabilidade"},
-O:{fase:"Martelo", no:"no Martelo", sem:"semanas 6 a 10", t:"direção, prioridades e execução"},
-R:{fase:"Bigorna", no:"na Bigorna", sem:"semanas 11 a 15", t:"feedback, conversas, conflitos e desenvolvimento de pessoas"},
-J:{fase:"Têmpera", no:"na Têmpera", sem:"semanas 16 a 20", t:"critério, decisão e sustentação de padrões"}
+
+var FAIXAS = [
+  {min:0,max:39,nome:"Comunicação desalinhada",txt:"Por dentro você sabe o que quer. Por fora, isso ainda não aparece, e quem ouve sente a diferença."},
+  {min:40,max:59,nome:"Comunicação em ajuste",txt:"O que você pensa chega ao outro, mas chega pela metade. As pessoas entendem e não mudam nada."},
+  {min:60,max:79,nome:"Comunicação alinhada",txt:"O que você pensa, sente e diz já anda junto na maior parte do tempo. Falta acontecer em qualquer sala, e não só nas fáceis."},
+  {min:80,max:100,nome:"Comunicação que conduz",txt:"O seu interno e o seu externo contam a mesma história, e as pessoas seguem. O próximo passo é formar quem comunica por você."}
+];
+var CS = [
+  {k:"F",nome:"Coerência",txt:"O que você é por dentro bate com o que você mostra por fora."},
+  {k:"O",nome:"Clareza",txt:"As pessoas te entendem de primeira e sabem o que fazer depois."},
+  {k:"R",nome:"Credibilidade",txt:"Acreditam em você porque você prova o que diz."},
+  {k:"J",nome:"Conexão",txt:"Quem fala com você se sente ouvido e entendido."}
+];
+var TRAVA = {
+  F:{t:"As pessoas não sabem direito quem você é.",p:"Quando a sua apresentação é vaga, ou quando a palavra de hoje não vira a ação de amanhã, quem ouve guarda a dúvida. E dúvida não indica, não compra e não segue."},
+  O:{t:"As pessoas te ouvem e não sabem o que fazer depois.",p:"Você explica bem o problema, mas a direção fica no ar. Cada um sai da conversa com uma interpretação, e o resultado vem desencontrado."},
+  R:{t:"Você tem razão, mas não tem a história que prova.",p:"Os seus argumentos são bons, só que argumento se discute. Um caso real a pessoa lembra. Sem repertório pronto, você depende da inspiração justo na hora mais importante."},
+  J:{t:"Você diz a coisa certa do jeito errado para aquela pessoa.",p:"O conteúdo está certo, o tom é que não acompanha quem está do outro lado. É daí que vem a resistência que ninguém explica em voz alta."}
 };
-const PRODUTOS = {
-Comunique:{ nome:"Comunique",
-formato:"6 meses de acesso à plataforma e 6 encontros mensais de 2 horas no Meet, em comunidade.",
-porque:"Antes de se posicionar, vale firmar a base: se conhecer, se perceber, juntar as suas histórias e ler o outro.",
-alternativa:"Quando essa base estiver firme, o Posicione é o próximo degrau." },
-Posicione:{ nome:"Posicione",
-formato:"6 meses, turma de até 30 pessoas e 12 encontros: 6 em comunidade e 6 exclusivos do grupo.",
-porque:"A sua comunicação já tem base. O próximo passo é ser lembrado e escolhido.",
-alternativa:"Se preferir começar mais leve, o Comunique também serve para você." },
-Domine:{ nome:"Domine",
-formato:"6 meses de mentoria 1x1, com 26 encontros semanais de 75 minutos, ao vivo e diretamente com o Tiago.",
-porque:"O que você construiria em 1 ano, a gente te ajuda a construir em até 6 meses.",
-alternativa:"" }
+var CUSTO_CTX = ["No time, isso aparece como retrabalho e gente esperando você decidir.","Na venda, isso aparece como cliente que some depois da proposta.","No palco, isso aparece como plateia educada que esquece tudo no dia seguinte.","Com sócios e diretoria, isso aparece como ideia boa que não é aprovada.","Nas redes, isso aparece como gente que assiste e não chama."];
+var CUSTO_PERDA = ["Você disse que não percebeu perdas. Vale olhar para o que não aconteceu: a indicação que não veio, a reunião que não foi marcada.","Você disse que perdeu uma oportunidade ou outra. Ao longo de uma carreira, isso vira muita coisa.","Você mesmo disse que perdeu clientes ou negócios que deveria ter fechado.","Você mesmo disse que perdeu uma promoção, um cargo ou uma sociedade.","Você preferiu nem fazer a conta. Isso já diz bastante."];
+var FORTE = {F:"As pessoas sabem quem você é e o que você resolve. Isso abre portas antes de você chegar.",O:"Quando você fala, as pessoas sabem o que fazer. Isso é mais raro do que parece.",R:"Você prova o que diz. Isso encurta qualquer negociação.",J:"Você lê a sala e ajusta o tom. É por isso que as pessoas ficam à vontade com você."};
+var PLANO = {
+  F:{t:"Duas frases que te apresentam",p:"Escreva a sua apresentação em duas frases: o que você resolve e um número que prove. Use em toda conversa nova durante 30 dias e anote quem pediu para saber mais."},
+  O:{t:"Mais, menos, pare, comece",p:"No fim de cada reunião, diga o que o time faz mais, faz menos, para e começa. Cada item com um nome e uma data."},
+  R:{t:"O seu banco de casos",p:"Monte cinco histórias de 60 segundos, cada uma com a cena, a virada e o número. Conte uma por semana em situações reais."},
+  J:{t:"Uma linha antes de falar",p:"Antes de cada conversa importante, escreva numa linha quem vai ouvir, o que essa pessoa teme e qual tom ela precisa. Só depois prepare o que vai dizer."}
 };
-function indicarTurma(p){
-const algumaBaixa = ["F","O","R","J"].some(k=>nivelDe(p[k])===0);
-return (p.A >= 60 && !algumaBaixa) ? "Posicione" : "Comunique";
+var DICA = ["Feche toda reunião com a mesma pergunta: quem faz o quê, até quando?","Antes de falar de preço, conte o caso de um cliente parecido com quem está na sua frente.","Decida a última frase antes da primeira. É ela que a plateia leva para casa.","Leve a decisão escrita em uma linha. Quem aprova quer saber exatamente o que está aprovando.","Comece o vídeo pela frase que faria a pessoa parar de rolar a tela. A explicação vem depois."];
+var PROG = {
+  Comunique:"Seis meses, um encontro por mês, uma letra de cada vez. É o caminho para destravar a base antes de acelerar.",
+  Posicione:"Doze encontros em seis meses, parte com a comunidade e parte só com a sua turma, de no máximo 30 pessoas.",
+  Domine:"Seis meses de mentoria individual, um encontro por semana, direto comigo. São três vagas."
+};
+var NOMES_L = {F:"Fundamento",O:"Orientação",R:"Repertório",J:"Juízo"};
+var ESCOLHA_POR_L = {F:"q1",O:"q5",R:"q9",J:"q13"};
+
+var CHAVE = "forja-diag-v2";
+var S = {nome:"",i:0,r:{},fase:"entrada",liberado:false};
+try{var salvo=JSON.parse(localStorage.getItem(CHAVE)||"null");if(salvo&&salvo.v===2)S=salvo.s;}catch(e){}
+function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify({v:2,s:S}));}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+var tela=document.getElementById("tela");
+function $(s,el){return (el||tela).querySelector(s);}
+function $$(s,el){return Array.prototype.slice.call((el||tela).querySelectorAll(s));}
+
+function letrasAcesas(n,a){
+  $$(".letras span",document).forEach(function(sp,k){sp.classList.toggle("acesa",k<4?k<n:!!a);});
 }
-function indicar(trilha, p, perfil){
-if (trilha==="domine"){
-if (perfil && perfil.time==="Ninguém ainda") return { produto: indicarTurma(p), semTime:true };
-return { produto:"Domine" };
+function grandes(n,a){
+  var h='<div class="grande" aria-hidden="true">';
+  ["F","O","R","J","A"].forEach(function(l,k){h+='<span class="'+(k===4?'a ':'')+((k<4?k<n:a)?'acesa':'')+'">'+l+'</span>';});
+  return h+'</div>';
 }
-return { produto: indicarTurma(p) };
+
+/* pontuação */
+function nota(q,r){
+  if(r===undefined||r===null)return null;
+  if(q.tipo==="escolha")return q.op[r].p;
+  if(q.tipo==="regua")return r*10;
+  if(q.tipo==="multi")return q.nota?q.nota(r):null;
+  if(q.tipo==="toque"){var n=0;r.forEach(function(k){var v=q.partes[k][1];if(v===1)n+=25;if(v===-1)n-=25;});return Math.max(0,Math.min(100,n));}
+  if(q.tipo==="ordem"){
+    if(q.modo==="posicao"){var c=0;r.forEach(function(x,k){if(x===q.certo[k])c++;});return c*20;}
+    if(r.join()===q.certo.join())return 100;return r[0]===q.certo[0]?50:0;
+  }
+  if(q.tipo==="liga"){var a=0;r.forEach(function(x,k){if(x===q.certo[k])a++;});return a===3?100:a*33;}
+  return null;
 }
-function nivelDe(v){ return v < 45 ? 0 : v < 75 ? 1 : 2; }
-const NIVEL_NOME = ["Em construção","Em forja","Forjado"];
-function calcular(trilha, respostas){
-const qs = PERGUNTAS[trilha], soma = {}, n = {};
-qs.forEach((q,i)=>{
-const r = respostas[i]; if(!r) return;
-const v = q.inv ? 6 - r : r;
-soma[q.l] = (soma[q.l]||0) + v; n[q.l] = (n[q.l]||0) + 1;
-});
-const p = {};
-["F","O","R","J"].forEach(k=>{ p[k] = n[k] ? Math.round(((soma[k]/n[k]) - 1) / 4 * 100) : 0; });
-p.A = Math.round((p.F + p.O + p.R + p.J) / 4);
-const ordem = ["F","O","R","J"].sort((a,b)=>p[b]-p[a]);
-return { p, forte: ordem[0], fraca: ordem[ordem.length-1], media: p.A, trilha };
+function resultado(){
+  var L={F:[],O:[],R:[],J:[]};
+  Q.forEach(function(q){if(q.ctx)return;var n=nota(q,S.r[q.id]);if(n!==null)L[ETAPAS[q.e].l].push(n);});
+  var notas={};Object.keys(L).forEach(function(k){var a=L[k];notas[k]=a.length?Math.round(a.reduce(function(x,y){return x+y;},0)/a.length):0;});
+  var indice=Math.round((notas.F+notas.O+notas.R+notas.J)/4);
+  var faixa=FAIXAS.filter(function(f){return indice>=f.min&&indice<=f.max;})[0];
+  var ordem=["F","O","R","J"].slice().sort(function(a,b){return notas[a]-notas[b];});
+  var trava=ordem[0],forte=ordem[3];
+  var formato=S.r.q20;
+  var prog;
+  if(formato===2)prog="Domine";
+  else if(indice>=60&&Math.min(notas.F,notas.O,notas.R,notas.J)>=45)prog="Posicione";
+  else prog="Comunique";
+  return {notas:notas,indice:indice,faixa:faixa,trava:trava,forte:forte,ordem:ordem,prog:prog};
 }
-const app = document.getElementById("app");
-function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function conceitoDe(k){ return CONCEITOS.find(c=>c.de===k).k; }
-function nomeLetra(k){ return LETRAS.find(L=>L.k===k).nome; }
-function dataBR(iso){ try{ return new Date(iso).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}); }catch(e){ return ""; } }
-function guardar(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-function ler(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
-function apagar(k){ try{ localStorage.removeItem(k); }catch(e){} }
-function topo(){ window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"}); }
-function radarSVG(p){
-const cx=160, cy=158, R=108, ang=i=>(-90 + i*72)*Math.PI/180;
-const pt=(i,r)=>[cx + r*Math.cos(ang(i)), cy + r*Math.sin(ang(i))];
-let s = '<svg viewBox="0 0 320 320" role="img" aria-label="Gráfico das cinco letras">';
-[25,50,75,100].forEach(g=>{
-const pts = LETRAS.map((_,i)=>pt(i,R*g/100).map(n=>n.toFixed(1)).join(",")).join(" ");
-s += '<polygon points="'+pts+'" fill="none" stroke="#2A2621" stroke-width="1"/>';
-});
-LETRAS.forEach((_,i)=>{ const [x,y]=pt(i,R); s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#2A2621"/>'; });
-const poly = LETRAS.map((L,i)=>pt(i,R*Math.max(4,p[L.k])/100).map(n=>n.toFixed(1)).join(",")).join(" ");
-s += '<polygon points="'+poly+'" fill="#C9A14A33" stroke="#C9A14A" stroke-width="2" stroke-linejoin="round"/>';
-LETRAS.forEach((L,i)=>{
-const [x,y]=pt(i,R*Math.max(4,p[L.k])/100);
-s += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" fill="'+(nivelDe(p[L.k])===0?"#D0612F":"#C9A14A")+'"/>';
-const [lx,ly]=pt(i,R+30);
-s += '<text x="'+lx.toFixed(1)+'" y="'+(ly-2).toFixed(1)+'" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="20" fill="#C9A14A">'+L.k+'</text>';
-s += '<text x="'+lx.toFixed(1)+'" y="'+(ly+14).toFixed(1)+'" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#B9AF9C">'+p[L.k]+'</text>';
-});
-return s + '</svg>';
+
+/* telas */
+function mostrar(){
+  window.scrollTo(0,0);
+  if(S.fase==="etapa")return telaEtapa();
+  if(S.fase==="final")return telaFinal();
+  if(S.fase==="resultado")return telaResultado();
+  telaPergunta();
 }
-function pontosHTML(p){
-return '<div class="pontos">' + LETRAS.map(L=>{
-const v=p[L.k], baixo = nivelDe(v)===0;
-return '<div class="ponto"><div class="L">'+L.k+'</div><div><div class="nome"><span>'+L.nome+'</span><span class="tiny">'+NIVEL_NOME[nivelDe(v)]+'</span></div><div class="trilho"><i class="'+(baixo?"baixo":"")+'" style="width:'+Math.max(2,v)+'%"></i></div></div><div class="v">'+v+'</div></div>';
-}).join("") + '</div>';
+function cabecalho(q,idx){
+  var et=ETAPAS[q.e];
+  var h='<div class="meta"><span>'+esc(S.nome)+' · Etapa '+(q.e+1)+' de 5 · '+esc(et.nome)+'</span><span>'+(idx+1)+' de 20</span></div><div class="barras">';
+  for(var e=0;e<5;e++){
+    var qs=Q.filter(function(x){return x.e===e;}),feitas=qs.filter(function(x){return Q.indexOf(x)<idx;}).length;
+    h+='<i><b style="width:'+Math.round(100*feitas/qs.length)+'%"></b></i>';
+  }
+  h+='</div>';
+  var primeira=Q.findIndex(function(x){return x.e===q.e;})===idx;
+  if(primeira)h+='<p class="instr" style="margin:-12px 0 22px">'+esc(et.dentro)+'</p>';
+  return h;
 }
-function leituraHTML(calc){
-const {p} = calc;
-let s = '<div class="destaques">'
-+ '<div class="dest forte"><span class="rot">Letra mais forte</span><span class="qual">'+calc.forte+' · '+nomeLetra(calc.forte)+'</span><span class="tiny">'+p[calc.forte]+' de 100</span></div>'
-+ '<div class="dest fraca"><span class="rot">Pede mais atenção</span><span class="qual">'+calc.fraca+' · '+nomeLetra(calc.fraca)+'</span><span class="tiny">'+p[calc.fraca]+' de 100</span></div></div>';
-s += autoridadeHTML(p, calc);
-const LT = leiturasDe(calc.trilha);
-s += '<div class="leitura">';
-const ordem = [calc.fraca].concat(["F","O","R","J"].filter(k=>k!==calc.fraca));
-ordem.forEach(k=>{
-const n = nivelDe(p[k]);
-s += '<article><h3>'+k+' · '+nomeLetra(k)+' <span class="nivel n'+n+'">'+NIVEL_NOME[n]+'</span></h3><p class="muted">'+LT[k][n]+'</p></article>';
-});
-return s + '</div>';
+function comentarioHTML(txt,extra){
+  return '<div class="comentario">'+(extra||'')+'<p>'+esc(txt)+'</p><small>'+ASS+'</small></div>';
 }
-function autoridadeHTML(p, calc){
-const nA = nivelDe(p.A), baixo = calc ? calc.fraca : null;
-return '<div class="bloco"><span class="eyebrow">A · Autoridade, a consequência</span>'
-+ '<h3>'+p.A+' de 100 <span class="nivel n'+nA+'">'+NIVEL_NOME[nA]+'</span></h3>'
-+ '<p class="muted">'+leiturasDe(calc?calc.trilha:"grupo").A[nA]+'</p>'
-+ '<div class="pontos">' + CONCEITOS.map(c=>{
-const v = c.de.length===1 ? p[c.de] : p.A, low = nivelDe(v)===0, ehBaixo = c.de===baixo;
-return '<div class="ponto"><div class="L" style="font-size:14px">'+(c.de.length===1?c.de:"Σ")+'</div><div><div class="nome"><span><strong style="color:var(--texto)">'+c.k+'</strong> · '+c.t+'</span>'+(ehBaixo?'<span class="tiny" style="color:var(--brasa-viva)">o mais baixo</span>':'')+'</div><div class="trilho"><i class="'+(low?"baixo":"")+'" style="width:'+Math.max(2,v)+'%"></i></div></div><div class="v">'+v+'</div></div>';
-}).join("") + '</div></div>';
+function rodape(pronto,rotulo){
+  return '<div class="rodape-q"><button class="voltar" type="button" id="bt-voltar">Voltar</button><button class="btn" type="button" id="bt-seguir"'+(pronto?'':' disabled')+'>'+(rotulo||'Continuar')+'</button></div>';
 }
-function gerarCodigo(reg){
-const json = JSON.stringify(reg);
-return "FORJA1." + btoa(unescape(encodeURIComponent(json)));
-}
-const estado = { tela:"inicio", trilha:null, idx:0, respostas:[], perfil:{}, abertas:{}, focos:[], registro:null, salvo:null };
-function irPara(tela){ estado.tela = tela; render(); topo(); }
-function render(){
-const t = estado.tela;
-if (t==="inicio") return telaInicio();
-if (t==="perfil") return telaPerfil();
-if (t==="pergunta") return telaPergunta();
-if (t==="abertas") return telaAbertas();
-if (t==="resultado") return telaResultado();
-}
-function telaInicio(){
-app.innerHTML = '<section class="tela">'
-+ '<div class="intro"><span class="eyebrow">Método F.O.R.J.A.</span><h1>A sua palavra tem peso?</h1>'
-+ '<p class="muted">Responda pelo que você faz de verdade, e não pelo que gostaria de fazer. O resultado mostra a sua letra mais forte, a que está travando a sua autoridade e por onde começar.</p>'
-+ '<div class="letras"><b>F</b>undamento · <b>O</b>rientação · <b>R</b>epertório · <b>J</b>uízo · <b>A</b>utoridade</div></div>'
-+ '<div class="trilhas">'
-+ '<button class="trilha" type="button" data-trilha="grupo"><span class="eyebrow">Comunique e Posicione</span><h3>Quanto pesa o que você fala?</h3><span class="muted">Para quem quer ser ouvido, lembrado e escolhido, no trabalho e na vida. 8 perguntas mostram onde a sua comunicação trava e qual programa faz sentido para você agora.</span><span class="meta"><span>8 perguntas</span><span>cerca de 3 minutos</span></span><span class="ir">Começar →</span></button>'
-+ '<button class="trilha" type="button" data-trilha="domine"><span class="eyebrow">Domine · mentoria 1x1</span><h3>Você lidera ou só ocupa a cadeira?</h3><span class="muted">Para quem lidera pessoas: líderes, gestores, CEOs e donos de empresa. Uma leitura profunda da sua liderança, que abre a mentoria e define por onde a gente começa.</span><span class="meta"><span>20 perguntas + 3 abertas</span><span>cerca de 10 minutos</span></span><span class="ir">Começar →</span></button>'
-+ '</div></section>';
-app.querySelectorAll("[data-trilha]").forEach(b=>b.addEventListener("click",()=>{
-const tr = b.getAttribute("data-trilha");
-const rascunho = ler("forja-rascunho-"+tr);
-Object.assign(estado, { trilha:tr, idx:0, respostas:new Array(PERGUNTAS[tr].length).fill(0), perfil:{}, abertas:{}, focos:[], registro:null, salvo:null });
-if (rascunho && rascunho.respostas && rascunho.respostas.length===PERGUNTAS[tr].length){
-Object.assign(estado, { respostas:rascunho.respostas, perfil:rascunho.perfil||{}, abertas:rascunho.abertas||{}, focos:rascunho.focos||[], idx:Math.min(rascunho.idx||0, PERGUNTAS[tr].length-1) });
-}
-irPara("perfil");
-}));
-}
-function salvarRascunho(){
-guardar("forja-rascunho-"+estado.trilha, { respostas:estado.respostas, perfil:estado.perfil, abertas:estado.abertas, focos:estado.focos, idx:estado.idx });
-}
-function telaPerfil(){
-const tr = estado.trilha, pf = estado.perfil;
-let extra = "";
-if (tr==="domine"){
-extra = '<div class="grade2"><label class="campo">Cargo<input type="text" id="pf-cargo" autocomplete="organization-title" value="'+esc(pf.cargo)+'" placeholder="Ex.: CEO, diretor comercial"></label>'
-+ '<label class="campo">Empresa<input type="text" id="pf-empresa" autocomplete="organization" value="'+esc(pf.empresa)+'"></label></div>'
-+ '<label class="campo">Quantas pessoas você lidera?<select id="pf-time">'
-+ ["","Ninguém ainda","2 a 10","11 a 50","Mais de 50"].map(o=>'<option'+(pf.time===o?" selected":"")+' value="'+o+'">'+(o||"Escolha")+'</option>').join("")+'</select></label>';
-} else {
-extra = '<div class="campo" role="group" aria-labelledby="pf-prod-l"><span id="pf-prod-l">Você já faz parte de algum programa do FORJA?</span><div class="opcoes" id="pf-prod">'
-+ ["Comunique","Posicione","Ainda não"].map(o=>'<button type="button" class="chip" aria-pressed="'+(pf.produto===o)+'" data-v="'+o+'">'+o+'</button>').join("")+'</div></div>'
-+ '<div class="campo" role="group" aria-labelledby="pf-foco-l"><span id="pf-foco-l">Onde você mais quer melhorar? Escolha até 2.</span><div class="opcoes" id="pf-foco">'
-+ FOCOS.map(o=>'<button type="button" class="chip" aria-pressed="'+(estado.focos.indexOf(o)>-1)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>').join("")+'</div></div>';
-}
-app.innerHTML = '<section class="tela"><div class="intro"><span class="eyebrow">'+(tr==="domine"?"Domine · mentoria 1x1":"Comunique e Posicione")+'</span><h2>Antes de começar</h2><p class="muted">Seu nome e seu e-mail ficam só com o Tiago, junto com o seu resultado.</p></div>'
-+ '<form id="f-perfil" class="tela" style="padding-top:0" novalidate>'
-+ '<div class="grade2"><label class="campo">Nome<input type="text" id="pf-nome" autocomplete="name" required value="'+esc(pf.nome)+'"></label>'
-+ '<label class="campo">E-mail<input type="email" id="pf-email" autocomplete="email" required value="'+esc(pf.email)+'"></label></div>'
-+ extra
-+ '<p class="tiny" id="pf-erro" hidden>Preencha nome e um e-mail válido para continuar.</p>'
-+ '<div class="acoes"><button class="btn" type="submit">Ir para as perguntas</button><button class="btn sec" type="button" id="pf-voltar">Voltar</button></div>'
-+ '</form></section>';
-document.getElementById("pf-voltar").addEventListener("click",()=>irPara("inicio"));
-const prod = document.getElementById("pf-prod");
-if (prod) prod.addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(!b) return; estado.perfil.produto=b.getAttribute("data-v"); prod.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", String(c===b))); });
-const foco = document.getElementById("pf-foco");
-if (foco) foco.addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(!b) return; const v=b.getAttribute("data-v"); const i=estado.focos.indexOf(v);
-if(i>-1) estado.focos.splice(i,1); else { if(estado.focos.length>=2) estado.focos.shift(); estado.focos.push(v); }
-foco.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", String(estado.focos.indexOf(c.getAttribute("data-v"))>-1))); });
-document.getElementById("f-perfil").addEventListener("submit",e=>{
-e.preventDefault();
-const nome = document.getElementById("pf-nome").value.trim(), email = document.getElementById("pf-email").value.trim();
-if (!nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ document.getElementById("pf-erro").hidden=false; return; }
-estado.perfil.nome = nome; estado.perfil.email = email;
-if (tr==="domine"){ estado.perfil.cargo=document.getElementById("pf-cargo").value.trim(); estado.perfil.empresa=document.getElementById("pf-empresa").value.trim(); estado.perfil.time=document.getElementById("pf-time").value; }
-salvarRascunho();
-irPara("pergunta");
-});
-}
-function telaPergunta(){
-const qs = PERGUNTAS[estado.trilha], i = estado.idx, q = qs[i], L = LETRAS.find(x=>x.k===q.l);
-const atual = estado.respostas[i];
-app.innerHTML = '<section class="tela">'
-+ '<div class="progresso"><div class="qtopo"><span>Pergunta '+(i+1)+' de '+qs.length+'</span><span>'+Math.round(i/qs.length*100)+'%</span></div><div class="barra"><i style="width:'+(i/qs.length*100)+'%"></i></div></div>'
-+ '<div class="letra-tag"><span class="L">'+L.k+'</span><span>'+L.nome+'</span></div>'
-+ '<p class="enunciado">'+esc(q.t)+'</p>'
-+ '<div class="escala" role="group" aria-label="Com que frequência isso acontece?">'
-+ ESCALA.map((e,n)=>'<button type="button" class="nota" data-n="'+(n+1)+'" aria-pressed="'+(atual===n+1)+'"><b>'+(n+1)+'</b>'+e+'</button>').join("")
-+ '</div><div class="acoes"><button class="btn sec" type="button" id="q-voltar">Voltar</button>'
-+ (atual ? '<button class="btn sec" type="button" id="q-seguir">Seguir</button>' : '') + '</div></section>';
-app.querySelectorAll(".nota").forEach(b=>b.addEventListener("click",()=>{
-estado.respostas[i] = Number(b.getAttribute("data-n"));
-app.querySelectorAll(".nota").forEach(c=>c.setAttribute("aria-pressed", String(c===b)));
-salvarRascunho();
-setTimeout(avancar, 180);
-}));
-document.getElementById("q-voltar").addEventListener("click",()=>{ if(i===0) irPara("perfil"); else { estado.idx--; salvarRascunho(); irPara("pergunta"); } });
-const seg = document.getElementById("q-seguir"); if (seg) seg.addEventListener("click", avancar);
+function ligarRodape(onSeguir){
+  $("#bt-voltar").onclick=voltar;
+  var b=$("#bt-seguir");if(b)b.onclick=onSeguir;
 }
 function avancar(){
-const qs = PERGUNTAS[estado.trilha];
-if (estado.idx < qs.length-1){ estado.idx++; salvarRascunho(); irPara("pergunta"); return; }
-const falta = estado.respostas.findIndex(v=>!v);
-if (falta > -1){ estado.idx = falta; irPara("pergunta"); return; }
-if (estado.trilha==="domine") irPara("abertas"); else concluir();
+  var q=Q[S.i];
+  if(S.i===Q.length-1){S.fase="final";salvar();return mostrar();}
+  var prox=Q[S.i+1];
+  S.i++;
+  if(prox.e!==q.e&&q.e<4){S.fase="etapa";S.etapaFim=q.e;}
+  salvar();mostrar();
 }
-function telaAbertas(){
-const ab = estado.abertas;
-app.innerHTML = '<section class="tela"><div class="intro"><span class="eyebrow">Para fechar</span><h2>Três perguntas abertas</h2><p class="muted">Escreva como você falaria. Não precisa caprichar. É daqui que sai a pauta do nosso primeiro encontro.</p></div>'
-+ '<form id="f-ab" class="tela" style="padding-top:0">'
-+ ABERTAS_DOMINE.map(a=>'<label class="campo">'+esc(a.t)+'<textarea id="ab-'+a.k+'" placeholder="'+esc(a.ph)+'">'+esc(ab[a.k])+'</textarea></label>').join("")
-+ '<div class="acoes"><button class="btn" type="submit">Ver meu resultado</button><button class="btn sec" type="button" id="ab-voltar">Voltar</button></div></form></section>';
-const ler = ()=>ABERTAS_DOMINE.forEach(a=>{ estado.abertas[a.k] = document.getElementById("ab-"+a.k).value.trim(); });
-app.querySelectorAll("textarea").forEach(t=>t.addEventListener("change",()=>{ ler(); salvarRascunho(); }));
-document.getElementById("ab-voltar").addEventListener("click",()=>{ ler(); estado.idx = PERGUNTAS.domine.length-1; irPara("pergunta"); });
-document.getElementById("f-ab").addEventListener("submit",e=>{ e.preventDefault(); ler(); concluir(); });
+function voltar(){
+  if(S.fase==="etapa"){S.fase="pergunta";S.i--;salvar();return mostrar();}
+  if(S.fase==="final"){S.fase="pergunta";salvar();return mostrar();}
+  if(S.i===0){S.fase="entrada";salvar();document.getElementById("app").classList.add("oculto");document.getElementById("entrada").classList.remove("oculto");return;}
+  var ant=Q[S.i-1];
+  if(ant.e!==Q[S.i].e&&ant.e<4){S.fase="etapa";S.etapaFim=ant.e;}
+  else S.i--;
+  salvar();mostrar();
 }
-function montarRegistro(){
-const tr = estado.trilha;
-const reg = { trilha:tr, nome:estado.perfil.nome, email:estado.perfil.email, respostas:estado.respostas.slice(), em:new Date().toISOString() };
-if (tr==="domine"){ reg.cargo=estado.perfil.cargo||""; reg.empresa=estado.perfil.empresa||""; reg.time=estado.perfil.time||""; reg.abertas=Object.assign({},estado.abertas); }
-else { reg.produto=estado.perfil.produto||""; reg.focos=estado.focos.slice(); }
-const c = calcular(tr, reg.respostas);
-reg.pontos = c.p; reg.forte = c.forte; reg.fraca = c.fraca; reg.v = 2;
-reg.indicacao = indicar(tr, c.p, estado.perfil).produto;
-return reg;
+function telaEtapa(){
+  var e=S.etapaFim;
+  letrasAcesas(e+1,false);
+  tela.innerHTML='<div class="etapa-fim">'+grandes(e+1,false)+'<p class="rotulo">Etapa '+(e+1)+' concluída</p><h2>'+esc(S.nome)+', '+esc(FIM_ETAPA[e])+'</h2>'+
+    '<div class="rodape-q" style="margin-top:34px"><button class="voltar" type="button" id="bt-voltar">Voltar para a última pergunta</button><button class="btn" type="button" id="bt-seguir">Seguir</button></div></div>';
+  ligarRodape(function(){S.fase="pergunta";salvar();mostrar();});
 }
-async function concluir(){
-estado.registro = montarRegistro();
-estado.salvo = "salvando";
-apagar("forja-rascunho-"+estado.trilha);
-irPara("resultado");
-estado.salvo = "codigo";
-if (estado.tela==="resultado") atualizarAvisoSalvo();
+function telaFinal(){
+  letrasAcesas(4,true);
+  tela.innerHTML='<div class="etapa-fim">'+grandes(4,true)+'<p class="rotulo">Diagnóstico concluído</p><h2>'+esc(S.nome)+', o seu diagnóstico está pronto.</h2><p class="lead">As quatro letras acenderam e o A se formou. É assim que a autoridade aparece: como consequência do que está alinhado por dentro e por fora.</p>'+
+    '<div class="rodape-q" style="margin-top:34px"><button class="voltar" type="button" id="bt-voltar">Voltar para a última pergunta</button><button class="btn" type="button" id="bt-seguir">Ver o meu resultado</button></div></div>';
+  ligarRodape(function(){S.fase="resultado";salvar();mostrar();});
+}
+function telaPergunta(){
+  var q=Q[S.i],idx=S.i;
+  letrasAcesas(q.e,false);
+  var r=S.r[q.id];
+  var h=cabecalho(q,idx);
+  if(q.titulo)h+='<span class="tag"><b>Exercício</b> · '+esc(q.titulo)+'</span>';
+  h+='<h2 class="pergunta" tabindex="-1">'+esc(q.txt)+'</h2>';
+  if(q.instr)h+='<p class="instr">'+esc(q.instr)+'</p>';
+  h+='<div id="corpo"></div><div id="retorno"></div>'+rodape(false,q.tipo==="toque"||q.tipo==="ordem"||q.tipo==="liga"?"Ver a minha nota":(q.tipo==="multi"||q.tipo==="regua"?"Confirmar":"Continuar"));
+  tela.innerHTML=h;
+  var corpo=$("#corpo"),ret=$("#retorno"),bt=$("#bt-seguir");
+  ligarRodape(null);
+  var respondido=false;
+  function fechar(txt,extra){
+    respondido=true;
+    ret.innerHTML=comentarioHTML(txt,extra);
+    bt.textContent="Continuar";bt.disabled=false;bt.onclick=avancar;
+  }
+  if(q.tipo==="escolha"){
+    var letras="ABCDEF";
+    corpo.innerHTML='<div class="opcoes">'+q.op.map(function(o,k){return '<button type="button" class="opcao'+(r===k?' sel':'')+'" data-k="'+k+'"><span class="l">'+letras[k]+'</span><span>'+esc(o.t)+'</span></button>';}).join('')+'</div>';
+    $$(".opcao",corpo).forEach(function(b){b.onclick=function(){
+      var k=+b.dataset.k;S.r[q.id]=k;salvar();
+      $$(".opcao",corpo).forEach(function(x){x.classList.toggle("sel",x===b);});
+      fechar(q.op[k].c);
+    };});
+    if(r!==undefined)fechar(q.op[r].c);
+  }
+  else if(q.tipo==="regua"){
+    var v=r!==undefined?r:5;
+    corpo.innerHTML='<div class="regua"><div class="pontas"><span>'+esc(q.a)+'</span><span>'+esc(q.b)+'</span></div><output id="val">'+v+' de 10</output><input type="range" min="0" max="10" step="1" value="'+v+'" aria-label="'+esc(q.txt)+'"><div class="marcas"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div></div>';
+    var inp=$("input",corpo);
+    inp.oninput=function(){$("#val").textContent=inp.value+" de 10";};
+    bt.disabled=false;
+    bt.onclick=function(){S.r[q.id]=+inp.value;salvar();fechar(q.c(+inp.value));};
+    if(r!==undefined)fechar(q.c(r));
+  }
+  else if(q.tipo==="multi"){
+    var sel=(r||[]).slice();
+    corpo.innerHTML='<div class="opcoes">'+q.op.map(function(o,k){return '<button type="button" class="opcao'+(sel.indexOf(k)>-1?' sel':'')+'" data-k="'+k+'" aria-pressed="'+(sel.indexOf(k)>-1)+'"><span class="l">✓</span><span>'+esc(o)+'</span></button>';}).join('')+'</div>';
+    var ult=q.op.length-1;
+    function pintar(){$$(".opcao",corpo).forEach(function(x){var on=sel.indexOf(+x.dataset.k)>-1;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on);});bt.disabled=!sel.length;}
+    $$(".opcao",corpo).forEach(function(b){b.onclick=function(){
+      if(respondido)return;
+      var k=+b.dataset.k,p=sel.indexOf(k);
+      if(p>-1)sel.splice(p,1);else{
+        if(q.nenhuma&&k===ult)sel=[];
+        else if(q.nenhuma){var pn=sel.indexOf(ult);if(pn>-1)sel.splice(pn,1);}
+        sel.push(k);
+      }
+      pintar();
+    };});
+    pintar();
+    bt.onclick=function(){S.r[q.id]=sel.slice().sort();salvar();fechar(q.c(S.r[q.id]));};
+    if(r!==undefined)fechar(q.c(r));
+  }
+  else if(q.tipo==="toque"){
+    var marc=(r||[]).slice();
+    corpo.innerHTML='<div class="msg"><span class="rot">'+esc(q.rot)+'</span>'+q.partes.map(function(p,k){return p[1]===0?esc(p[0]):'<button type="button" class="trecho'+(marc.indexOf(k)>-1?' sel':'')+'" data-k="'+k+'">'+esc(p[0])+'</button>';}).join('')+'</div><p class="instr">Toque de novo para desmarcar.</p>';
+    function pinta(){$$(".trecho",corpo).forEach(function(x){x.classList.toggle("sel",marc.indexOf(+x.dataset.k)>-1);});bt.disabled=!marc.length;}
+    $$(".trecho",corpo).forEach(function(b){b.onclick=function(){if(respondido)return;var k=+b.dataset.k,p=marc.indexOf(k);if(p>-1)marc.splice(p,1);else marc.push(k);pinta();};});
+    pinta();
+    function revela(m){
+      $$(".trecho",corpo).forEach(function(x){var k=+x.dataset.k,v=q.partes[k][1];x.disabled=true;x.classList.remove("sel");if(v===1)x.classList.add("certo");else if(m.indexOf(k)>-1&&v===-1)x.classList.add("errado");});
+      var n=nota(q,m),achados=m.filter(function(k){return q.partes[k][1]===1;}).length;
+      fechar(q.fim,'<div class="nota-ex"><strong>'+n+'</strong><span>/100 · '+achados+' de 4 trechos encontrados</span></div>');
+    }
+    bt.onclick=function(){S.r[q.id]=marc.slice();salvar();revela(marc);};
+    if(r!==undefined)revela(r);
+  }
+  else if(q.tipo==="ordem"){
+    var ord=(r||q.inicio).slice();
+    function desenha(trava){
+      corpo.innerHTML='<ol class="ordem">'+ord.map(function(k,i){return '<li class="'+(trava&&q.certo[i]===k?'ok':'')+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(q.itens[k])+'</span>'+(trava?'':'<span class="setas"><button type="button" aria-label="Subir trecho '+(i+1)+'" data-i="'+i+'" data-d="-1"'+(i===0?' disabled':'')+'>↑</button><button type="button" aria-label="Descer trecho '+(i+1)+'" data-i="'+i+'" data-d="1"'+(i===ord.length-1?' disabled':'')+'>↓</button></span>')+'</li>';}).join('')+'</ol>'+(trava?'':'<p class="instr">Use as setas para trocar a ordem.</p>');
+      $$(".setas button",corpo).forEach(function(b){b.onclick=function(){var i=+b.dataset.i,d=+b.dataset.d,t=ord[i];ord[i]=ord[i+d];ord[i+d]=t;desenha(false);};});
+    }
+    desenha(false);bt.disabled=false;
+    function revela(o){
+      ord=o.slice();desenha(true);
+      var n=nota(q,o);
+      var certa=q.certo.map(function(k,i){return (i+1)+'. '+esc(q.itens[k]);}).join('<br>');
+      fechar(q.fim,'<div class="nota-ex"><strong>'+n+'</strong><span>/100 no exercício</span></div><p style="font-size:14.5px;color:var(--suave);margin-bottom:12px">Ordem que conduz:<br>'+certa+'</p>');
+    }
+    bt.onclick=function(){S.r[q.id]=ord.slice();salvar();revela(ord);};
+    if(r!==undefined)revela(r);
+  }
+  else if(q.tipo==="liga"){
+    var esc3=(r||[null,null,null]).slice();
+    var vh='<div class="liga">'+["a","b","c"].map(function(k){return '<div class="versao"><b>'+k.toUpperCase()+'</b>'+esc(q.versoes[k])+'</div>';}).join('');
+    vh+=q.pessoas.map(function(p,i){return '<div class="pessoa"><p>'+esc(p)+'</p><div class="escolhas">'+["a","b","c"].map(function(k){return '<button type="button" data-i="'+i+'" data-k="'+k+'" class="'+(esc3[i]===k?'sel':'')+'">'+k.toUpperCase()+'</button>';}).join('')+'</div></div>';}).join('')+'</div>';
+    corpo.innerHTML=vh;
+    function pinta(){$$(".escolhas button",corpo).forEach(function(b){b.classList.toggle("sel",esc3[+b.dataset.i]===b.dataset.k);});bt.disabled=esc3.indexOf(null)>-1;}
+    $$(".escolhas button",corpo).forEach(function(b){b.onclick=function(){if(respondido)return;esc3[+b.dataset.i]=b.dataset.k;pinta();};});
+    pinta();
+    function revela(x){
+      $$(".escolhas button",corpo).forEach(function(b){b.disabled=true;});
+      var n=nota(q,x),ac=x.filter(function(v,i){return v===q.certo[i];}).length;
+      fechar(q.fim,'<div class="nota-ex"><strong>'+n+'</strong><span>/100 · '+ac+' de 3 acertos</span></div><p style="font-size:14.5px;color:var(--suave);margin-bottom:12px">Certo: vendedor novo com A, sócio irritado com B, vendedor experiente com C.</p>');
+    }
+    bt.onclick=function(){S.r[q.id]=esc3.slice();salvar();revela(esc3);};
+    if(r!==undefined)revela(r);
+  }
+  var h2=$(".pergunta");if(h2)h2.focus({preventScroll:true});
+}
+
+/* relatório */
+function textoWhats(R){
+  var ctx=(S.r.q17||[]).map(function(k){return Q[16].op[k];}).join(", ");
+  return "Olá, Tiago! Fiz o Diagnóstico FORJA.\n\nNome: "+S.nome+
+    "\nÍndice de Autoridade: "+R.indice+" ("+R.faixa.nome+")"+
+    "\nF "+R.notas.F+" · O "+R.notas.O+" · R "+R.notas.R+" · J "+R.notas.J+
+    "\nPrincipal trava: "+NOMES_L[R.trava]+
+    (ctx?"\nOnde a comunicação pesa: "+ctx:"")+
+    (S.r.q18!==undefined?"\nPessoas que lidero: "+Q[17].op[S.r.q18].t:"")+
+    (S.r.q20!==undefined?"\nFormato: "+Q[19].op[S.r.q20].t:"")+
+    "\nIndicação: "+R.prog+
+    "\n\nQuero o meu relatório completo.";
+}
+function linkWhats(R){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(textoWhats(R));}
+function fraseHTML(R){
+  var qid=ESCOLHA_POR_L[R.trava],q=Q.filter(function(x){return x.id===qid;})[0],k=S.r[qid];
+  if(k===undefined)return "";
+  var o=q.op[k],melhor=q.op.filter(function(x){return x.p===100;})[0];
+  var h='<section class="secao"><p class="rotulo">A sua escolha</p><h2>Onde ela perde força</h2><div class="card" style="margin-top:20px"><p class="instr" style="margin:0">'+esc(q.txt)+'</p>';
+  if(o.p===100){
+    h+='<p class="frase">'+esc(o.t)+'</p><div class="versao-boa"><small>Essa já está pronta</small>Use a mesma estrutura nas outras conversas.</div></div></section>';
+    return h;
+  }
+  var t=esc(o.t);
+  (o.m||[]).forEach(function(m){t=t.replace(esc(m[0]),'<mark>'+esc(m[0])+'</mark>');});
+  h+='<p class="frase">'+t+'</p><ul class="porque">'+(o.m||[]).map(function(m){return '<li><b>“'+esc(m[0])+'”</b> '+esc(m[1])+'</li>';}).join('')+'</ul>';
+  h+='<div class="versao-boa"><small>A versão que conduz</small>'+esc(melhor.t)+'</div></div></section>';
+  return h;
 }
 function telaResultado(){
-const reg = estado.registro, c = calcular(reg.trilha, reg.respostas);
-const primeiroNome = esc(String(reg.nome).split(" ")[0]);
-app.innerHTML = '<section class="tela"><div class="intro"><span class="eyebrow">Seu resultado</span><h1>'+primeiroNome+', este é o peso da sua palavra hoje.</h1>'
-+ '<p class="muted">Autoridade: <strong>'+c.p.A+'</strong> de 100, gerada pelas quatro letras abaixo.</p></div>'
-+ '<div class="radar-box">'+radarSVG(c.p)+'</div>'
-+ pontosHTML(c.p)
-+ leituraHTML(c)
-+ partidaHTML(c)
-+ indicacaoHTML(reg, c)
-+ '<div id="aviso-salvo"></div>'
-+ '<div class="acoes"><button class="btn sec" type="button" id="r-inicio">Voltar ao início</button></div></section>';
-document.getElementById("r-inicio").addEventListener("click",()=>irPara("inicio"));
-const irDom = document.getElementById("r-domine");
-if (irDom) irDom.addEventListener("click",()=>{
-Object.assign(estado, { trilha:"domine", idx:0, respostas:new Array(PERGUNTAS.domine.length).fill(0), perfil:{nome:reg.nome, email:reg.email}, abertas:{}, focos:[], registro:null, salvo:null });
-irPara("perfil");
+  letrasAcesas(4,true);
+  var R=resultado();
+  var data=new Date().toLocaleDateString("pt-BR");
+  var fi=FAIXAS.indexOf(R.faixa);
+  var h='<div class="rel-topo"><p class="rotulo">Diagnóstico FORJA · '+esc(S.nome)+' · '+data+'</p></div>';
+  h+='<div class="card indice"><p class="rotulo">Índice de Autoridade</p><div class="num" style="margin-top:14px">'+R.indice+'</div><div class="de">de 100</div><hr><div class="faixa">'+esc(R.faixa.nome)+'</div><p class="faixa-txt">'+esc(R.faixa.txt)+'</p>'+
+    '<div class="degraus">'+FAIXAS.map(function(f,k){return '<div class="'+(k===fi?'aqui':'')+'">'+esc(f.nome.replace("Comunicação ",""))+'<br>'+f.min+' a '+f.max+'</div>';}).join('')+'</div></div>';
+  h+='<section class="secao"><p class="rotulo">Os 5 Cs da Autoridade</p><h2>Onde o seu interno já aparece, e onde ainda não</h2><div class="cs">';
+  CS.forEach(function(c){h+='<div class="c'+(c.k===R.trava?' trava':'')+'"><div class="linha"><b>'+c.nome+' <span style="font-size:12px;color:var(--apagado);font-weight:500">('+c.k+')</span></b><span>'+R.notas[c.k]+'</span></div><div class="barra"><i style="width:'+R.notas[c.k]+'%"></i></div><p>'+esc(c.txt)+'</p></div>';});
+  h+='<div class="c"><div class="linha"><b>Confiança <span style="font-size:12px;color:var(--apagado);font-weight:500">(média)</span></b><span>'+R.indice+'</span></div><div class="barra"><i style="width:'+R.indice+'%"></i></div><p>As pessoas te ouvem e voltam.</p></div></div></section>';
+
+  if(!S.liberado){
+    h+='<div class="card portao"><p class="ind">O SEU RELATÓRIO COMPLETO</p><h3 style="margin-top:12px">Falta um passo para ver a sua trava, a sua frase reescrita e o seu plano de 90 dias.</h3><p>Mande o seu resultado para o Tiago no WhatsApp. O relatório completo abre aqui na hora, e você fica com o contato direto dele.</p><a class="btn" id="bt-liberar" href="'+linkWhats(R)+'" target="_blank" rel="noopener">Liberar no WhatsApp</a></div>';
+    h+='<p style="margin-top:26px"><button class="voltar" type="button" id="bt-refazer">Refazer o diagnóstico</button></p>';
+    tela.innerHTML=h;
+    $("#bt-liberar").addEventListener("click",function(){S.liberado=true;salvar();setTimeout(mostrar,400);});
+    $("#bt-refazer").onclick=refazer;
+    return;
+  }
+
+  var T=TRAVA[R.trava];
+  var ctx=(S.r.q17||[]).slice(0,2);
+  h+='<section class="secao"><p class="rotulo">A sua principal trava · '+NOMES_L[R.trava]+'</p><div class="card trava-box" style="margin-top:16px"><p class="ind">CADA TRAVA É UM PONTO EM QUE O INTERNO E O EXTERNO SE DESENCONTRARAM</p><h3>'+esc(T.t)+'</h3><p>'+esc(T.p)+'</p><ul>'+
+    ctx.map(function(k){return '<li>'+esc(CUSTO_CTX[k])+'</li>';}).join('')+
+    (S.r.q19!==undefined?'<li>'+esc(CUSTO_PERDA[S.r.q19])+'</li>':'')+'</ul></div></section>';
+  h+=fraseHTML(R);
+  h+='<section class="secao"><p class="rotulo">O seu ponto forte · '+NOMES_L[R.forte]+'</p><div class="card" style="margin-top:16px"><p style="font-size:17px">'+esc(FORTE[R.forte])+'</p></div></section>';
+  var meses=R.ordem.slice(0,3);
+  h+='<section class="secao"><p class="rotulo">Os próximos 90 dias</p><h2>Um movimento por mês</h2><p class="lead">A meta é a sua letra mais baixa subir uma faixa.</p><div class="plano">';
+  meses.forEach(function(l,m){
+    var p=PLANO[l],extra="";
+    if(l==="R"){var tem=S.r.q11||[];var falta=[0,1,2,3,4].filter(function(k){return tem.indexOf(k)<0;}).map(function(k){return Q[10].op[k].toLowerCase();});if(falta.length)extra=' Comece pelas que faltam: '+falta.join('; ')+'.';}
+    h+='<article class="card"><p class="ind">MÊS '+(m+1)+' · '+NOMES_L[l].toUpperCase()+'</p><h3>'+esc(p.t)+'</h3><p>'+esc(p.p+extra)+'</p></article>';
+  });
+  h+='</div></section>';
+  if(ctx.length)h+='<section class="secao"><p class="rotulo">Uma dica para onde a sua comunicação pesa</p><div class="card" style="margin-top:16px"><p style="font-size:17px">'+esc(DICA[ctx[0]])+'</p></div></section>';
+  h+='<section class="secao"><p class="rotulo">A sua carta</p><div class="card carta"><p>'+esc(S.nome)+', o seu índice é '+R.indice+', na faixa '+esc(R.faixa.nome.toLowerCase())+'. A sua letra mais forte é '+NOMES_L[R.forte]+', e a que mais está te custando hoje é '+NOMES_L[R.trava]+'.'+(S.r.q19!==undefined?' '+esc(CUSTO_PERDA[S.r.q19]):'')+'</p>'+
+    '<p>Comunicação se treina, e começa por dentro. Quando o que você pensa, sente e diz andam juntos, as pessoas percebem. O seu diagnóstico mostra exatamente por onde começar, e os próximos 90 dias já estão escritos acima.</p><p>Se fizer sentido, eu caminho com você nesse próximo trecho.</p><p class="ass">Tiago da Motta · Método F.O.R.J.A.</p></div></section>';
+  h+='<section class="secao"><div class="card passo"><p class="rotulo">O seu próximo passo</p><div class="prog">'+R.prog+'</div><p>'+esc(PROG[R.prog])+'</p><p class="imersao"><b>Antes de tudo: Imersão FORJA</b><br>9 de janeiro de 2027, das 9h às 12h, online e ao vivo.</p><a class="btn" href="'+linkWhats(R)+'" target="_blank" rel="noopener">Quero conversar com o Tiago</a></div></section>';
+  h+='<div class="rel-acoes" style="margin-top:30px"><button class="btn-linha" type="button" id="bt-pdf">Baixar em PDF</button><button class="btn-linha" type="button" id="bt-stories">Compartilhar nos stories</button><button class="btn-linha" type="button" id="bt-refazer">Refazer o diagnóstico</button></div>';
+  tela.innerHTML=h;
+  $("#bt-pdf").onclick=function(){window.print();};
+  $("#bt-stories").onclick=function(){stories(R);};
+  $("#bt-refazer").onclick=refazer;
+}
+function refazer(ev){
+  var b=ev&&ev.currentTarget;
+  if(b&&!b.dataset.ok){b.dataset.ok="1";b.textContent="Toque de novo para apagar e recomeçar";return;}
+  var n=S.nome;S={nome:n,i:0,r:{},fase:"pergunta",liberado:false};salvar();mostrar();
+}
+function stories(R){
+  var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
+  x.fillStyle="#090A0D";x.fillRect(0,0,1080,1920);
+  var img=new Image();img.onload=desenha;img.onerror=desenha;img.src="img/logo.png";
+  function desenha(){
+    if(img.naturalWidth){var w=440,h=w*img.naturalHeight/img.naturalWidth;x.drawImage(img,(1080-w)/2,170,w,h);}
+    x.textAlign="center";x.fillStyle="#C9CBD0";x.font="600 34px Inter, sans-serif";
+    x.fillText("MEU ÍNDICE DE AUTORIDADE",540,640);
+    x.fillStyle="#F8F8F9";x.font="800 300px Inter, sans-serif";x.fillText(String(R.indice),540,960);
+    x.fillStyle="#8B8E97";x.font="500 40px Inter, sans-serif";x.fillText("de 100",540,1030);
+    x.fillStyle="#F8F8F9";x.font="700 56px Inter, sans-serif";x.fillText(R.faixa.nome,540,1150);
+    var ls=["F","O","R","J"],y=1260;
+    ls.forEach(function(l,i){var yy=y+i*90;x.textAlign="left";x.fillStyle="#C9A14A";x.font="700 40px Inter, sans-serif";x.fillText(l,170,yy+14);
+      x.fillStyle="#1C1D22";x.fillRect(240,yy-8,560,18);x.fillStyle="#F8F8F9";x.fillRect(240,yy-8,560*R.notas[l]/100,18);
+      x.textAlign="right";x.fillStyle="#F8F8F9";x.font="700 40px Inter, sans-serif";x.fillText(String(R.notas[l]),910,yy+14);});
+    x.textAlign="center";x.fillStyle="#8B8E97";x.font="500 36px Inter, sans-serif";x.fillText("Faça o seu: ometodoforja.com.br/diagnostico",540,1780);
+    c.toBlob(function(b){
+      var f=new File([b],"diagnostico-forja.png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Meu Diagnóstico FORJA"}).catch(function(){});}
+      else{var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="diagnostico-forja.png";document.body.appendChild(a);a.click();a.remove();}
+    },"image/png");
+  }
+}
+
+/* entrada */
+function comecar(nome){
+  S.nome=nome;if(S.fase==="entrada"){S.fase="pergunta";}
+  salvar();
+  document.getElementById("entrada").classList.add("oculto");
+  document.getElementById("app").classList.remove("oculto");
+  mostrar();
+}
+document.getElementById("form-nome").addEventListener("submit",function(ev){
+  ev.preventDefault();var n=document.getElementById("nome").value.trim().split(/\s+/)[0];
+  if(!n){document.getElementById("nome").focus();return;}
+  n=n.charAt(0).toUpperCase()+n.slice(1);
+  if(S.nome&&S.nome!==n){S={nome:n,i:0,r:{},fase:"pergunta",liberado:false};}
+  comecar(n);
 });
-atualizarAvisoSalvo();
-}
-function partidaHTML(c){
-if (c.trilha==="domine"){
-const f = FASE_DOMINE[c.fraca];
-return '<div class="bloco"><span class="eyebrow">Por onde a gente começa</span><h3>'+c.fraca+' · '+nomeLetra(c.fraca)+'</h3>'
-+ '<p class="muted">É a dimensão que hoje mais tira peso da sua liderança. No Domine, ela é trabalhada '+f.no+', '+f.sem+': '+f.t+'. Leve para o primeiro encontro o resultado que você escreveu para os próximos 6 meses.</p></div>';
-}
-return '<div class="bloco"><span class="eyebrow">O seu ponto de partida</span><h3>'+conceitoDe(c.fraca)+'</h3>'
-+ '<p class="muted">É o seu conceito mais baixo hoje. Pense numa conversa real dos próximos 6 meses em que você quer chegar diferente: uma venda, uma reunião, uma conversa difícil. Essa é a sua meta do semestre.</p></div>';
-}
-function indicacaoHTML(reg, c){
-const ind = indicar(reg.trilha, c.p, reg.trilha==="domine" ? {time:reg.time} : null), P = PRODUTOS[ind.produto];
-let s = '<div class="bloco"><span class="eyebrow">Indicado para você agora</span><h3>'+P.nome+'</h3>';
-if (ind.semTime) s += '<p class="muted">O Domine é só para quem lidera pessoas. Pelo seu resultado, o seu lugar hoje é o '+P.nome+'.</p>';
-s += '<p class="muted">'+P.porque+'</p><p class="muted">'+P.formato+'</p>';
-if (P.alternativa) s += '<p class="tiny">'+P.alternativa+'</p>';
-if (reg.trilha==="grupo") s += '<p class="tiny">Lidera pessoas? Existe o Domine, mentoria 1x1 com o Tiago.</p><div class="acoes"><button class="btn sec" type="button" id="r-domine">Fazer o diagnóstico de liderança</button></div>';
-return s + '</div>';
-}
-function atualizarAvisoSalvo(){
-const el = document.getElementById("aviso-salvo"); if(!el) return;
-if (estado.salvo==="salvando"){ el.innerHTML = '<div class="aviso">Enviando o seu resultado para o Tiago…</div>'; return; }
-if (estado.salvo==="ok"){ el.innerHTML = '<div class="aviso ok"><strong>Resultado enviado ao Tiago.</strong><span>Se você refizer o diagnóstico, o novo resultado substitui este.</span></div>'; return; }
-const codigo = gerarCodigo(estado.registro);
-el.innerHTML = '<div class="aviso"><strong>Falta um passo: envie o seu resultado ao Tiago.</strong>'
-+ '<span>Toque no botão e mande a mensagem que já vem pronta no WhatsApp. É por ela que o Tiago recebe as suas respostas.</span>'
-+ '<div class="acoes"><a class="btn" id="cod-zap" href="https://wa.me/5548996704363?text='+encodeURIComponent(textoEnvio(codigo))+'" target="_blank" rel="noopener">Enviar meu resultado no WhatsApp</a></div>'
-+ '<span class="tiny">Não abriu? Copie o texto abaixo e mande para o Tiago no WhatsApp.</span>'
-+ '<div class="codigo" id="cod-txt">'+esc(textoEnvio(codigo))+'</div>'
-+ '<div class="acoes"><button class="btn sec" type="button" id="cod-copiar">Copiar texto</button><span class="tiny" id="cod-ok" aria-live="polite"></span></div></div>';
-document.getElementById("cod-copiar").addEventListener("click",()=>{
-const txt = textoEnvio(codigo), ok = document.getElementById("cod-ok");
-const fallback = ()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById("cod-txt")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); ok.textContent="Texto selecionado. Copie com o menu do seu celular."; };
-try{ navigator.clipboard.writeText(txt).then(()=>{ ok.textContent="Copiado. Agora é só colar no WhatsApp."; }, fallback); }catch(e){ fallback(); }
-});
-}
-function textoEnvio(codigo){
-const reg = estado.registro;
-return "Olá, Tiago! Fiz o diagnóstico FORJA. "+"Diagnóstico FORJA de "+reg.nome+": F "+reg.pontos.F+" · O "+reg.pontos.O+" · R "+reg.pontos.R+" · J "+reg.pontos.J+" · A "+reg.pontos.A+". Indicação: "+(reg.indicacao||"")+". Código: "+codigo;
-}
-document.getElementById("home-btn").addEventListener("click",()=>irPara("inicio"));
-render();
+document.getElementById("cta2").addEventListener("click",function(ev){ev.preventDefault();window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){document.getElementById("nome").focus();},400);});
+if(S.nome&&S.fase!=="entrada"){comecar(S.nome);}
+else if(S.nome){document.getElementById("nome").value=S.nome;}
 })();
 </script>
 </body>
