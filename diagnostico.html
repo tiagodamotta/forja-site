@@ -285,7 +285,9 @@ footer p{font-size:14px;color:var(--apagado)}
   <div class="estreita"><div id="tela" class="tela" aria-live="polite"></div></div>
 </div>
 
+<script src="imersao-data.js"></script>
 <script>
+var IM=window.IMERSAO||{data:"9 de janeiro de 2027",horario:"9h às 12h"};
 (function(){
 "use strict";
 var WHATS = "5548996704363";
@@ -710,7 +712,7 @@ function telaResultado(){
   if(ctx.length)h+='<section class="secao"><p class="rotulo">Uma dica para onde a sua comunicação pesa</p><div class="card" style="margin-top:16px"><p style="font-size:17px">'+esc(DICA[ctx[0]])+'</p></div></section>';
   h+='<section class="secao"><p class="rotulo">A sua carta</p><div class="card carta"><p>'+esc(S.nome)+', o seu índice é '+R.indice+', na faixa '+esc(R.faixa.nome.toLowerCase())+'. A sua letra mais forte é '+NOMES_L[R.forte]+', e a que mais está te custando hoje é '+NOMES_L[R.trava]+'.'+(S.r.q19!==undefined?' '+esc(CUSTO_PERDA[S.r.q19]):'')+'</p>'+
     '<p>Comunicação se treina, e começa por dentro. Quando o que você pensa, sente e diz andam juntos, as pessoas percebem. O seu diagnóstico mostra exatamente por onde começar, e os próximos 90 dias já estão escritos acima.</p><p>Se fizer sentido, eu caminho com você nesse próximo trecho.</p><p class="ass">Tiago da Motta · Método F.O.R.J.A.</p></div></section>';
-  h+='<section class="secao"><div class="card passo"><p class="rotulo">O seu próximo passo</p><div class="prog">'+R.prog+'</div><p>'+esc(PROG[R.prog])+'</p><p class="imersao"><b>Antes de tudo: Imersão FORJA</b><br>9 de janeiro de 2027, das 9h às 12h, online e ao vivo.</p><a class="btn" href="'+linkWhats(R)+'" target="_blank" rel="noopener">Quero conversar com o Tiago</a></div></section>';
+  h+='<section class="secao"><div class="card passo"><p class="rotulo">O seu próximo passo</p><div class="prog">'+R.prog+'</div><p>'+esc(PROG[R.prog])+'</p><p class="imersao"><b>Antes de tudo: Imersão FORJA</b><br>'+IM.data+', das '+IM.horario+', online e ao vivo.</p><a class="btn" href="'+linkWhats(R)+'" target="_blank" rel="noopener">Quero conversar com o Tiago</a></div></section>';
   h+='<div class="rel-acoes" style="margin-top:30px"><button class="btn-linha" type="button" id="bt-pdf">Baixar em PDF</button><button class="btn-linha" type="button" id="bt-stories">Compartilhar nos stories</button><button class="btn-linha" type="button" id="bt-refazer">Refazer o diagnóstico</button></div>';
   tela.innerHTML=h;
   $("#bt-pdf").onclick=function(){window.print();};
